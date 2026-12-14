@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skin Shifter</title>
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #f6f5f2;
+      --fg: #1d1d1b;
+      --mut: #6a6a64;
+      --card: #fff;
+      --bd: #d9d7cf;
+      --ac: #2f5bd8;
+      --acfg: #fff;
+      color-scheme: light
+    }
+
+    @media (prefers-color-scheme:dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #151516;
+        --fg: #ececea;
+        --mut: #9a9a94;
+        --card: #202022;
+        --bd: #38383b;
+        --ac: #7c9cff;
+        --acfg: #10131c;
+        color-scheme: dark
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #151516;
+      --fg: #ececea;
+      --mut: #9a9a94;
+      --card: #202022;
+      --bd: #38383b;
+      --ac: #7c9cff;
+      --acfg: #10131c;
+      color-scheme: dark
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 40px
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin: 0 0 4px;
+      letter-spacing: -.01em
+    }
+
+    p.sub {
+      margin: 0 0 18px;
+      color: var(--mut);
+      max-width: 62ch
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 16px
+    }
+
+    @media (max-width:860px) {
+      .grid {
+        grid-template-columns: minmax(0, 1fr)
+      }
+    }
+
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      min-height: 280px;
+      max-height: 80vh;
+      display: flex;
+      padding: 10px;
+      overflow: auto
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      cursor: crosshair;
+      display: none;
+      margin: auto;
+      touch-action: none;
+      flex: none
+    }
+
+    .drop {
+      text-align: center;
+      color: var(--mut);
+      padding: 40px 16px;
+      margin: auto
+    }
+
+    .drop b {
+      color: var(--fg)
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-self: start
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--bd);
+      margin: 0
+    }
+
+    label {
+      display: block;
+      font-size: .875rem
+    }
+
+    label span {
+      float: right;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--ac)
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px
+    }
+
+    button {
+      font: inherit;
+      font-size: .875rem;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--bd);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      text-align: left
+    }
+
+    button.pri {
+      background: var(--ac);
+      color: var(--acfg);
+      border-color: var(--ac)
+    }
+
+    button.on {
+      border-color: var(--ac);
+      box-shadow: inset 0 0 0 1px var(--ac);
+      font-weight: 600
+    }
+
+    button:disabled {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ac);
+      outline-offset: 2px
+    }
+
+    .sw {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: baseline
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-height: 28px;
+      align-items: center
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 2px 8px 2px 3px;
+      font-size: .8rem
+    }
+
+    .chip i {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid var(--bd);
+      display: block
+    }
+
+    .hint {
+      font-size: .8rem;
+      color: var(--mut);
+      margin: 0
+    }
+
+    .chk {
+      display: flex;
+      gap: 8px;
+      align-items: center
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Skin Shifter</h1>
+    <p class="sub">Gelapkan warna kulit karakter anime langsung di browser, tanpa ML dan tanpa server. Pencocokan warna
+      HSV ditambah mask manual.</p>
+    <div class="grid">
+      <div class="stage" id="stage">
+        <div class="drop" id="drop"><b>Taruh gambar di sini</b> atau pilih file.<br>Lalu klik kulit karakter dengan
+          Pipet.</div>
+        <canvas id="cv"></canvas>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <button class="pri" id="pick">Pilih gambar</button>
+          <button id="undo" disabled>Undo</button>
+          <button id="redo" disabled>Redo</button>
+        </div>
+        <div class="row">
+          <button id="dl" disabled>Simpan PNG</button>
+          <button id="rst" disabled>Reset semua</button>
+        </div>
+        <input type="file" id="file" accept="image/*" hidden>
+        <hr>
+        <div>
+          <label>Alat</label>
+          <div class="tools" id="tools">
+            <button data-t="pick" class="on">Pipet kulit</button>
+            <button data-t="erase">Hapus mask</button>
+            <button data-t="brushP"><i class="sw" style="background:#3c78ff"></i>Kuas lindungi</button>
+            <button data-t="brushF"><i class="sw" style="background:#ff3c3c"></i>Kuas paksa</button>
+            <button data-t="fillP"><i class="sw" style="background:#3c78ff"></i>Isi lindungi</button>
+            <button data-t="fillF"><i class="sw" style="background:#ff3c3c"></i>Isi paksa</button>
+          </div>
+          <p class="hint">Lindungi (biru) = area tidak pernah digelapkan, misalnya baju. Paksa (merah) = area selalu
+            digelapkan walau warnanya meleset. Isi = klik satu area warna flat.</p>
+        </div>
+        <label>Ukuran kuas <span id="bv"></span><input type="range" id="b" min="2" max="80" value="14"></label>
+        <label>Toleransi isi <span id="tv"></span><input type="range" id="t" min="4" max="90" value="28"></label>
+        <label class="chk"><input type="checkbox" id="ov" checked> Tampilkan mask</label>
+        <hr>
+        <div>
+          <label>Warna kulit yang diambil</label>
+          <div class="chips" id="chips"></div>
+          <p class="hint">Klik 2-4 titik (terang dan bayangan). Klik chip untuk menghapus.</p>
+        </div>
+        <label>Toleransi hue <span id="hv"></span><input type="range" id="h" min="2" max="60" value="14"></label>
+        <label>Toleransi saturasi <span id="sv"></span><input type="range" id="s" min="5" max="100" value="30"></label>
+        <label>Toleransi kecerahan <span id="vv"></span><input type="range" id="v" min="5" max="100" value="30"></label>
+        <label>Kehalusan tepi <span id="fv"></span><input type="range" id="f" min="0" max="100" value="35"></label>
+        <label>Tingkat gelap <span id="dv"></span><input type="range" id="d" min="0" max="100" value="85"></label>
+        <hr>
+        <label>Zoom <span id="zv"></span><input type="range" id="z" min="100" max="400" value="100" step="25"></label>
+        <div class="row"><button id="cmp" disabled>Tahan: lihat asli</button></div>
+        <p class="hint">Ctrl+Z untuk undo, Ctrl+Shift+Z atau Ctrl+Y untuk redo. Slider tidak masuk riwayat undo. Gambar
+          diproses lokal dan tidak diunggah.</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var $ = function (i) { return document.getElementById(i) };
+      var cv = $('cv'), ctx = cv.getContext('2d', { willReadFrequently: true });
+      var src = null, out = null, H = null, S = null, V = null, mask = null, samples = [], raf = 0, showOrig = false, MAX = 1000, tool = 'pick';
+      var hist = [], hi = -1;
+
+      function rgb2hsv(r, g, b) {
+        r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+        if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360 }
+        return [h, mx ? d / mx : 0, mx]
+      }
+      function hsv2rgb(h, s, v) {
+        var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r, g, b;
+        if (h < 60) { r = c; g = x; b = 0 } else if (h < 120) { r = x; g = c; b = 0 } else if (h < 180) { r = 0; g = c; b = x }
+        else if (h < 240) { r = 0; g = x; b = c } else if (h < 300) { r = x; g = 0; b = c } else { r = c; g = 0; b = x }
+        return [(r + m) * 255, (g + m) * 255, (b + m) * 255]
+      }
+
+      /* riwayat */
+      function snap() {
+        hist = hist.slice(0, hi + 1);
+        hist.push({ s: samples.map(function (a) { return a.slice() }), m: mask.slice() });
+        if (hist.length > 40) hist.shift();
+        hi = hist.length - 1; btns();
+      }
+      function restore() {
+        var st = hist[hi]; samples = st.s.map(function (a) { return a.slice() }); mask = st.m.slice(); chips(); btns(); draw();
+      }
+      function undo() { if (hi > 0) { hi--; restore() } }
+      function redo() { if (hi < hist.length - 1) { hi++; restore() } }
+      function btns() {
+        $('undo').disabled = !(hi > 0); $('redo').disabled = !(hi < hist.length - 1);
+        $('cmp').disabled = !src;
+      }
+
+      function load(file) {
+        if (!file || file.type.indexOf('image') !== 0) return;
+        var url = URL.createObjectURL(file), img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, MAX / Math.max(img.width, img.height));
+          cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+          ctx.drawImage(img, 0, 0, cv.width, cv.height);
+          src = ctx.getImageData(0, 0, cv.width, cv.height); out = ctx.createImageData(cv.width, cv.height);
+          var N = cv.width * cv.height, d = src.data; H = new Float32Array(N); S = new Float32Array(N); V = new Float32Array(N);
+          for (var i = 0; i < N; i++) { var p = rgb2hsv(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); H[i] = p[0]; S[i] = p[1]; V[i] = p[2] }
+          mask = new Uint8Array(N); samples = []; hist = []; hi = -1; snap();
+          URL.revokeObjectURL(url);
+          $('drop').style.display = 'none'; cv.style.display = 'block';
+          $('dl').disabled = false; $('rst').disabled = false; zoom(); chips(); draw();
+        };
+        img.src = url;
+      }
+
+      function render(clean) {
+        raf = 0; if (!src) return;
+        if (showOrig) { ctx.putImageData(src, 0, 0); return }
+        var hT = +$('h').value, sT = +$('s').value / 100, vT = +$('v').value / 100,
+          dk = +$('d').value / 100, ft = +$('f').value / 100 * 1.5 + 0.01, ov = $('ov').checked && !clean,
+          s = src.data, o = out.data, N = cv.width * cv.height, L = samples.length;
+        for (var pi = 0; pi < N; pi++) {
+          var i = pi * 4, mv = mask[pi], w = 0;
+          if (mv === 2) w = 1;
+          else if (mv !== 1) {
+            for (var j = 0; j < L; j++) {
+              var q = samples[j], dh = Math.abs(H[pi] - q[0]); if (dh > 180) dh = 360 - dh;
+              var e = Math.max(dh / hT, Math.abs(S[pi] - q[1]) / sT, Math.abs(V[pi] - q[2]) / vT);
+              var ww = e <= 1 ? 1 : (e >= 1 + ft ? 0 : 1 - (e - 1) / ft);
+              if (ww > w) w = ww;
+            }
+          }
+          var r = s[i], g = s[i + 1], b = s[i + 2];
+          if (w > 0) {
+            var k = w * dk, c = hsv2rgb(H[pi], S[pi] * (1 - 0.35 * k), V[pi] * (1 - 0.92 * k)); r = c[0]; g = c[1]; b = c[2];
+          }
+          if (ov && mv) {
+            if (mv === 1) { r = r * .55 + 60 * .45; g = g * .55 + 120 * .45; b = b * .55 + 255 * .45 }
+            else { r = r * .55 + 255 * .45; g = g * .55 + 60 * .45; b = b * .55 + 60 * .45 }
+          }
+          o[i] = r; o[i + 1] = g; o[i + 2] = b; o[i + 3] = s[i + 3];
+        }
+        ctx.putImageData(out, 0, 0);
+      }
+      function draw() { if (!raf) raf = requestAnimationFrame(function () { render(false) }) }
+
+      function chips() {
+        var c = $('chips'); c.innerHTML = '';
+        if (!samples.length) c.innerHTML = '<span class="hint">Belum ada. Pakai Pipet kulit.</span>';
+        samples.forEach(function (p, i) {
+          var rgb = hsv2rgb(p[0], p[1], p[2]).map(Math.round), b = document.createElement('button');
+          b.className = 'chip'; b.title = 'Hapus titik ini';
+          b.innerHTML = '<i style="background:rgb(' + rgb.join(',') + ')"></i>hapus';
+          b.onclick = function () { samples.splice(i, 1); snap(); chips(); draw() };
+          c.appendChild(b);
+        });
+      }
+
+      /* alat */
+      function pt(e) { var rc = cv.getBoundingClientRect(); return [(e.clientX - rc.left) * cv.width / rc.width, (e.clientY - rc.top) * cv.height / rc.height] }
+      function stamp(a, b, val) {
+        var W = cv.width, Hh = cv.height, r = +$('b').value / 2, dist = Math.hypot(b[0] - a[0], b[1] - a[1]),
+          steps = Math.max(1, Math.ceil(dist / Math.max(1, r / 2)));
+        for (var t = 0; t <= steps; t++) {
+          var cx = a[0] + (b[0] - a[0]) * t / steps, cy = a[1] + (b[1] - a[1]) * t / steps;
+          var y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(Hh - 1, Math.ceil(cy + r)),
+            x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W - 1, Math.ceil(cx + r));
+          for (var y = y0; y <= y1; y++)for (var x = x0; x <= x1; x++) {
+            if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r) mask[y * W + x] = val;
+          }
+        }
+      }
+      function fill(p, val) {
+        var W = cv.width, Hh = cv.height, x0 = Math.floor(p[0]), y0 = Math.floor(p[1]);
+        if (x0 < 0 || y0 < 0 || x0 >= W || y0 >= Hh) return;
+        var d = src.data, i0 = (y0 * W + x0) * 4, r0 = d[i0], g0 = d[i0 + 1], b0 = d[i0 + 2], T = +$('t').value, T2 = T * T,
+          seen = new Uint8Array(W * Hh), hit = new Uint8Array(W * Hh), stack = new Int32Array(W * Hh), sp = 0;
+        stack[sp++] = y0 * W + x0; seen[y0 * W + x0] = 1;
+        while (sp) {
+          var pos = stack[--sp], x = pos % W, y = (pos - x) / W, k = pos * 4, dr = d[k] - r0, dg = d[k + 1] - g0, db = d[k + 2] - b0;
+          if (dr * dr + dg * dg + db * db > T2) continue;
+          hit[pos] = 1;
+          if (x > 0 && !seen[pos - 1]) { seen[pos - 1] = 1; stack[sp++] = pos - 1 }
+          if (x < W - 1 && !seen[pos + 1]) { seen[pos + 1] = 1; stack[sp++] = pos + 1 }
+          if (y > 0 && !seen[pos - W]) { seen[pos - W] = 1; stack[sp++] = pos - W }
+          if (y < Hh - 1 && !seen[pos + W]) { seen[pos + W] = 1; stack[sp++] = pos + W }
+        }
+        for (var i = 0; i < W * Hh; i++) {
+          if (!hit[i]) continue;
+          mask[i] = val;
+          if (val === 1) { /* lebarkan 1 px supaya tepi anti-alias ikut terlindungi */
+            var xx = i % W;
+            if (xx > 0) mask[i - 1] = val; if (xx < W - 1) mask[i + 1] = val;
+            if (i >= W) mask[i - W] = val; if (i < W * (Hh - 1)) mask[i + W] = val;
+          }
+        }
+      }
+
+      var drawing = false, last = null, val = 0;
+      cv.addEventListener('pointerdown', function (e) {
+        if (!src) return; var p = pt(e);
+        if (tool === 'pick') {
+          if (samples.length >= 4) return;
+          var W = cv.width, x = Math.round(p[0]), y = Math.round(p[1]), R = 0, G = 0, B = 0, N = 0;
+          for (var dy = -2; dy <= 2; dy++)for (var dx = -2; dx <= 2; dx++) {
+            var xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= cv.height) continue;
+            var k = (yy * W + xx) * 4; R += src.data[k]; G += src.data[k + 1]; B += src.data[k + 2]; N++;
+          }
+          if (!N) return;
+          samples.push(rgb2hsv(R / N, G / N, B / N)); snap(); chips(); draw();
+        } else if (tool === 'fillP' || tool === 'fillF') {
+          fill(p, tool === 'fillP' ? 1 : 2); snap(); draw();
+        } else {
+          val = tool === 'brushP' ? 1 : tool === 'brushF' ? 2 : 0;
+          drawing = true; last = p; cv.setPointerCapture(e.pointerId); stamp(p, p, val); draw();
+        }
+      });
+      cv.addEventListener('pointermove', function (e) {
+        if (!drawing) return; var p = pt(e); stamp(last, p, val); last = p; draw();
+      });
+      function endStroke() { if (drawing) { drawing = false; snap() } }
+      cv.addEventListener('pointerup', endStroke);
+      cv.addEventListener('pointercancel', endStroke);
+
+      $('tools').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        tool = b.getAttribute('data-t');
+        Array.prototype.forEach.call($('tools').children, function (x) { x.classList.toggle('on', x === b) });
+      });
+
+      function zoom() {
+        var z = +$('z').value; $('zv').textContent = z + '%';
+        if (!src) return;
+        if (z === 100) { cv.style.width = ''; cv.style.maxWidth = '100%' }
+        else { var base = Math.min(cv.width, $('stage').clientWidth - 24); cv.style.maxWidth = 'none'; cv.style.width = (base * z / 100) + 'px' }
+      }
+      $('z').addEventListener('input', zoom);
+
+      [['h', '±', '°'], ['s', '', '%'], ['v', '', '%'], ['f', '', '%'], ['d', '', '%'], ['b', '', 'px'], ['t', '', '']].forEach(function (a) {
+        var el = $(a[0]), lab = $(a[0] + 'v');
+        var up = function () { lab.textContent = a[1] + el.value + a[2]; if (a[0] !== 'b' && a[0] !== 't') draw() };
+        el.addEventListener('input', up); up();
+      });
+      $('ov').addEventListener('change', draw);
+
+      $('pick').onclick = function () { $('file').click() };
+      $('file').onchange = function (e) { load(e.target.files[0]) };
+      var st = $('stage');
+      st.addEventListener('dragover', function (e) { e.preventDefault() });
+      st.addEventListener('drop', function (e) { e.preventDefault(); load(e.dataTransfer.files[0]) });
+      $('undo').onclick = undo; $('redo').onclick = redo;
+      $('rst').onclick = function () { if (!src) return; samples = []; mask = new Uint8Array(mask.length); snap(); chips(); draw() };
+      document.addEventListener('keydown', function (e) {
+        if (!(e.ctrlKey || e.metaKey)) return; var k = e.key.toLowerCase();
+        if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
+        else if (k === 'y') { e.preventDefault(); redo() }
+      });
+      var cmp = $('cmp');
+      cmp.addEventListener('pointerdown', function () { showOrig = true; draw() });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { cmp.addEventListener(t, function () { showOrig = false; draw() }) });
+      $('dl').onclick = function () {
+        showOrig = false; render(true);
+        cv.toBlob(function (bl) {
+          var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'hasil.png'; a.click(); draw();
+        }, 'image/png');
+      };
+      chips();
+    })();
+  </script>
+</body>
+
+</html>
