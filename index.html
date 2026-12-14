@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Penghitaman</title>
+  <title>Penghitaman Studio — Skin Shifter</title>
   <link rel="icon" type="image/jpeg" href="penghitaman_favicon.jpg">
   <link rel="apple-touch-icon" href="penghitaman_favicon.jpg">
   <style>
@@ -101,7 +101,7 @@
     }
 
     .topbar-in {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -140,17 +140,6 @@
       letter-spacing: -.015em;
       margin: 0;
       line-height: 1.2;
-    }
-
-    .badge {
-      font-size: .68rem;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--ac-soft);
-      color: var(--ac);
-      border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
-      letter-spacing: .01em;
     }
 
     .brand-sub {
@@ -270,19 +259,19 @@
 
     /* Main Layout */
     main {
-      max-width: 1440px;
+      max-width: 1480px;
       margin: 0 auto;
       padding: 14px 18px 28px;
     }
 
     .workspace {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 348px;
+      grid-template-columns: minmax(0, 1fr) 356px;
       gap: 14px;
       align-items: start;
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .workspace {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -352,13 +341,14 @@
     }
 
     .zoom-val {
-      min-width: 44px;
+      min-width: 48px;
       text-align: center;
       font-size: .76rem;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       color: var(--fg);
       cursor: pointer;
+      padding: 0 2px;
     }
 
     .dim-tag {
@@ -376,12 +366,13 @@
       background-color: var(--stage-bg);
       background-image: radial-gradient(color-mix(in srgb, var(--bd-strong) 45%, transparent) 1px, transparent 1px);
       background-size: 18px 18px;
-      min-height: 520px;
+      min-height: 540px;
       height: calc(100vh - 196px);
-      max-height: 780px;
+      max-height: 820px;
+      overflow: hidden;
       display: flex;
-      padding: 20px;
-      overflow: auto;
+      touch-action: none;
+      user-select: none;
       transition: outline-color .15s ease;
     }
 
@@ -391,32 +382,34 @@
       background-color: color-mix(in srgb, var(--ac) 8%, var(--stage-bg));
     }
 
-    .stage.panning,
-    .stage.pan-ready {
-      cursor: grab;
+    .stage.cur-crosshair { cursor: crosshair; }
+    .stage.cur-none { cursor: none; }
+    .stage.cur-grab { cursor: grab; }
+    .stage.cur-grabbing { cursor: grabbing; }
+    .stage.cur-move { cursor: move; }
+    .stage.cur-direct {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M5 3L19 14.5L12.5 15.2L9.2 21L5 3Z' fill='%23ffffff' stroke='%23111827' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, default;
     }
 
-    .stage.panning {
-      cursor: grabbing;
-    }
-
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .stage {
-        min-height: 360px;
-        height: 56vh;
+        min-height: 380px;
+        height: 58vh;
       }
     }
 
     .drop {
       margin: auto;
       max-width: 440px;
-      width: 100%;
+      width: calc(100% - 32px);
       text-align: center;
       padding: 34px 24px;
       border-radius: 16px;
       border: 1.5px dashed var(--bd-strong);
       background: color-mix(in srgb, var(--card) 82%, transparent);
       cursor: pointer;
+      position: relative;
+      z-index: 5;
       transition: border-color .15s ease, transform .15s ease, background .15s ease;
     }
 
@@ -467,14 +460,14 @@
     }
 
     .canvas-box {
-      position: relative;
-      margin: auto;
-      flex: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
       line-height: 0;
       display: none;
-      border-radius: 6px;
-      overflow: hidden;
-      box-shadow: 0 12px 36px rgba(0, 0, 0, .45), 0 0 0 1px var(--bd);
+      border-radius: 3px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, .48), 0 0 0 1px var(--bd);
       background-image:
         linear-gradient(45deg, var(--chk-a) 25%, transparent 25%),
         linear-gradient(-45deg, var(--chk-a) 25%, transparent 25%),
@@ -483,26 +476,13 @@
       background-size: 16px 16px;
       background-position: 0 0, 0 8px, 8px -8px, -8px 0;
       background-color: var(--chk-b);
+      will-change: transform;
+      pointer-events: none;
     }
 
     #cv {
       display: block;
-      max-width: 100%;
-      height: auto;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    #cv.hide-cursor {
-      cursor: none !important;
-    }
-
-    #cv.pan-cursor {
-      cursor: grab !important;
-    }
-
-    #cv.panning-cursor {
-      cursor: grabbing !important;
+      image-rendering: auto;
     }
 
     #ovCv {
@@ -511,13 +491,14 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
+      z-index: 6;
     }
 
-    /* Floating Pen Action Bar */
+    /* Floating Vector / Pen Action Bar */
     .pen-bar {
       position: absolute;
       left: 50%;
-      bottom: 46px;
+      bottom: 48px;
       transform: translateX(-50%);
       z-index: 20;
       display: flex;
@@ -528,7 +509,7 @@
       background: color-mix(in srgb, var(--card) 94%, transparent);
       backdrop-filter: blur(12px);
       border: 1px solid var(--bd-strong);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, .42);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .45);
       flex-wrap: wrap;
       justify-content: center;
       max-width: calc(100% - 24px);
@@ -539,14 +520,39 @@
     }
 
     .pen-count {
-      font-size: .76rem;
+      font-size: .75rem;
       font-weight: 600;
-      color: var(--mut);
+      color: var(--fg);
       padding: 0 6px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .mode-pills {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .mode-pills button {
+      border: 0;
+      background: transparent;
+      padding: 4px 8px;
+      font-size: .72rem;
+      border-radius: 6px;
+    }
+
+    .mode-pills button.m-on {
+      background: var(--card-2);
+      color: var(--fg);
+      font-weight: 600;
+      box-shadow: inset 0 0 0 1px var(--bd-strong);
     }
 
     .stage-foot {
@@ -591,7 +597,6 @@
       transform: translate(-50%, -50%);
       border: 2px solid #ffffff;
       box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .45);
-      transition: width .04s linear, height .04s linear;
     }
 
     .brush-cursor::after {
@@ -690,7 +695,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: .76rem;
+      font-size: .75rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: .05em;
@@ -712,22 +717,23 @@
     .tool-btn {
       justify-content: flex-start;
       padding: 8px 9px;
-      font-size: .79rem;
+      font-size: .78rem;
       position: relative;
       text-align: left;
+      white-space: nowrap;
     }
 
     .tool-btn .k {
       margin-left: auto;
-      font-size: .66rem;
+      font-size: .65rem;
       color: var(--mut);
       font-family: ui-monospace, SFMono-Regular, monospace;
       opacity: .85;
     }
 
     .sw {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex: none;
     }
@@ -740,6 +746,11 @@
     .sw-red {
       background: var(--red);
       box-shadow: 0 0 0 2px rgba(239, 68, 68, .25);
+    }
+
+    .sw-amber {
+      background: var(--amber);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, .25);
     }
 
     /* Sliders */
@@ -809,6 +820,54 @@
       color: var(--red);
     }
 
+    /* Vector shapes mini list */
+    .shape-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 132px;
+      overflow-y: auto;
+    }
+
+    .shape-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--bd);
+      font-size: .75rem;
+      cursor: pointer;
+    }
+
+    .shape-item.sel {
+      border-color: var(--ac);
+      background: var(--ac-soft);
+    }
+
+    .shape-item-l {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .shape-item-r {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .shape-tag {
+      font-size: .66rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--mut);
+    }
+
     /* Presets */
     .presets {
       display: grid;
@@ -831,7 +890,7 @@
     }
 
     .hint {
-      font-size: .75rem;
+      font-size: .74rem;
       color: var(--mut);
       margin: 0;
       line-height: 1.45;
@@ -934,7 +993,7 @@
 
     .modal {
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       background: var(--card);
       border: 1px solid var(--bd-strong);
       border-radius: 16px;
@@ -959,7 +1018,7 @@
 
     .sc-list {
       display: grid;
-      gap: 7px;
+      gap: 6px;
       margin: 0;
       padding: 0;
       list-style: none;
@@ -973,7 +1032,7 @@
       padding: 6px 8px;
       border-radius: 8px;
       background: var(--bg-soft);
-      font-size: .8rem;
+      font-size: .79rem;
     }
 
     .sc-list li span:first-child {
@@ -988,54 +1047,29 @@
       <div class="brand">
         <img class="brand-logo" src="penghitaman_favicon.jpg" alt="Logo Penghitaman Studio">
         <div class="brand-text">
-          <h1 class="brand-title">Pasukan Penghitaman<span class="badge">100% Lokal</span></h1>
-          <p class="brand-sub">Waifu mu hitam mas</p>
+          <h1 class="brand-title">Penghitaman Studio</h1>
+          <p class="brand-sub">Gelapin kulit karakter anime langsung di browser — cepat, presisi, tanpa upload.</p>
         </div>
       </div>
 
       <div class="top-actions">
-        <button class="pri" id="pick" title="Pilih gambar dari perangkat">
-          <svg class="ic" viewBox="0 0 24 24">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
-          Pilih Gambar
+        <button class="pri" id="pick" title="Upload gambar dari perangkat">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Open Image
         </button>
-        <button id="copyBtn" disabled title="Salin hasil ke clipboard buat langsung paste ke Discord">
-          <svg class="ic" viewBox="0 0 24 24">
-            <rect x="9" y="9" width="13" height="13" rx="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          Salin PNG
+        <button id="copyBtn" disabled title="Salin PNG ke clipboard buat langsung paste ke Discord">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy PNG
         </button>
-        <button id="dl" disabled title="Download gambar hasil format PNG">
-          <svg class="ic" viewBox="0 0 24 24">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          Simpan PNG
+        <button id="dl" disabled title="Download hasil PNG">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export PNG
         </button>
         <button class="icon-btn" id="helpBtn" title="Daftar Shortcut Keyboard">
-          <svg class="ic" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-            <line x1="12" y1="17" x2="12.01" y2="17" />
-          </svg>
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
-        <button class="icon-btn" id="themeBtn" title="Ganti Tema Gelap / Terang">
-          <svg class="ic" id="themeIcon" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5" />
-            <line x1="12" y1="1" x2="12" y2="3" />
-            <line x1="12" y1="21" x2="12" y2="23" />
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
-            <line x1="1" y1="12" x2="3" y2="12" />
-            <line x1="21" y1="12" x2="23" y2="12" />
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
-          </svg>
+        <button class="icon-btn" id="themeBtn" title="Ganti Tema Dark / Light">
+          <svg class="ic" id="themeIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
         </button>
       </div>
     </div>
@@ -1050,33 +1084,20 @@
         <div class="stage-hud">
           <div class="hud-group">
             <button class="sm" id="undo" disabled title="Undo (Ctrl+Z)">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M3 7v6h6" />
-                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
-              </svg>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
               Undo
             </button>
             <button class="sm" id="redo" disabled title="Redo (Ctrl+Y / Ctrl+Shift+Z)">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M21 7v6h-6" />
-                <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
-              </svg>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13"/></svg>
               Redo
             </button>
             <div class="hud-sep"></div>
             <button class="sm" id="cmp" disabled title="Tahan buat intip gambar asli (tombol \)">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-              Tahan: Asli
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              Hold: Original
             </button>
-            <button class="sm on" id="ovBtn" title="Tampilkan / sembunyikan warna overlay mask (M)">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                <polyline points="2 17 12 22 22 17" />
-                <polyline points="2 12 12 17 22 12" />
-              </svg>
+            <button class="sm on" id="ovBtn" title="Tampilkan / sembunyikan overlay mask (M)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
               Mask: On
             </button>
           </div>
@@ -1084,92 +1105,80 @@
           <div class="hud-group">
             <span class="dim-tag" id="dimTag" hidden>0 × 0</span>
             <div class="zoom-pill">
-              <button id="zOut" disabled title="Zoom Out (-)">
-                <svg class="ic ic-sm" viewBox="0 0 24 24">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                </svg>
+              <button id="zOut" disabled title="Zoom Out (Scroll Down)">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
-              <span class="zoom-val" id="zv" title="Klik buat reset ke Pas Layar">100%</span>
-              <button id="zIn" disabled title="Zoom In (+)">
-                <svg class="ic ic-sm" viewBox="0 0 24 24">
-                  <line x1="12" y1="5" x2="12" y2="19" />
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                </svg>
+              <span class="zoom-val" id="zv" title="Klik buat Fit to Screen (0)">100%</span>
+              <button id="zIn" disabled title="Zoom In (Scroll Up)">
+                <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               </button>
+              <button id="zFit" disabled title="Pas Layar / Fit to Screen (0)">Fit</button>
             </div>
-            <input type="range" id="z" min="100" max="400" value="100" step="25" hidden>
           </div>
         </div>
 
-        <div class="stage" id="stage">
+        <div class="stage cur-crosshair" id="stage">
           <div class="drop" id="drop">
             <div class="drop-ic">
-              <svg class="ic ic-lg" viewBox="0 0 24 24">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <circle cx="8.5" cy="8.5" r="1.5" />
-                <polyline points="21 15 16 10 5 21" />
-              </svg>
+              <svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             </div>
             <h2>Drop gambar ke sini, atau klik buat upload</h2>
-            <p>Bisa juga langsung <b>Ctrl+V</b> buat paste screenshot dari Discord atau browser.</p>
+            <p>Langsung <b>Ctrl+V</b> juga bisa buat paste screenshot dari Discord atau browser.</p>
             <div class="drop-steps">
               <span>1. Upload / Paste</span>
-              <span>2. Totol Kulit</span>
-              <span>3. Rapihin Mask &amp; Simpan</span>
+              <span>2. Eyedropper Kulit</span>
+              <span>3. Mask &amp; Export</span>
             </div>
           </div>
 
           <div class="canvas-box" id="canvasBox">
             <canvas id="cv"></canvas>
-            <canvas id="ovCv"></canvas>
           </div>
+          <canvas id="ovCv"></canvas>
         </div>
 
-        <!-- Floating Pen Tool Action Bar -->
+        <!-- Floating Live Vector / Pen Action Bar -->
         <div class="pen-bar" id="penBar" hidden>
           <span class="pen-count">
             <i class="sw sw-blue" id="penDot"></i>
-            <span id="penCountText">0 titik</span>
+            <span id="penCountText">Path · 0 pts</span>
           </span>
-          <button class="sm pri" id="penApply" disabled title="Tutup path dan terapkan ke mask (Enter)">
-            <svg class="ic ic-sm" viewBox="0 0 24 24">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            Terapkan
+
+          <div class="mode-pills" id="penModePills" title="Ubah tipe mask shape ini">
+            <button data-m="1" class="m-on"><i class="sw sw-blue"></i> Protect</button>
+            <button data-m="2"><i class="sw sw-red"></i> Force</button>
+            <button data-m="0"><i class="sw sw-amber"></i> Cutout</button>
+          </div>
+
+          <button class="sm pri" id="penCloseBtn" hidden title="Tutup shape agar mask aktif (Enter)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Close Shape
           </button>
-          <button class="sm" id="penApplyErase" disabled title="Hapus mask di dalam area path ini">
-            <svg class="ic ic-sm" viewBox="0 0 24 24">
-              <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20" />
-            </svg>
-            Hapus Area
+          <button class="sm" id="penToggleSmooth" hidden title="Ubah titik terpilih antara Smooth / Corner (Double-click anchor)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 17c3-9 15-9 18 0"/><circle cx="12" cy="10" r="2"/></svg>
+            Smooth/Corner
           </button>
-          <button class="sm" id="penUndoPt" disabled title="Hapus titik terakhir (Backspace)">
-            <svg class="ic ic-sm" viewBox="0 0 24 24">
-              <path d="M3 7v6h6" />
-              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
-            </svg>
-            Undo Titik
+          <button class="sm" id="penUndoPt" hidden title="Hapus titik terakhir / terpilih (Backspace)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+            Del Point
           </button>
-          <button class="sm danger" id="penCancel" title="Batalkan path (Esc)">
-            <svg class="ic ic-sm" viewBox="0 0 24 24">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-            Batal
+          <button class="sm" id="penNewBtn" hidden title="Mulai bikin shape Pen baru">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Path
+          </button>
+          <button class="sm danger" id="penDelShape" title="Hapus shape ini">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+            Delete
           </button>
         </div>
 
         <div class="stage-foot">
           <div class="stage-foot-tip" id="toolTip">
-            <svg class="ic ic-sm" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-            <span id="toolTipText">Pipet Kulit: Klik 2–4 titik di area kulit (bagian terang &amp; bayangan).</span>
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span id="toolTipText">Eyedropper: Klik 2–4 titik di kulit (terang &amp; bayangan).</span>
           </div>
           <div>
-            Tahan <kbd>Space</kbd> buat geser · <kbd>[</kbd> <kbd>]</kbd> ukuran kuas
+            Scroll = Zoom · <kbd>Space</kbd> / <kbd>Middle Click</kbd> = Pan · <kbd>[</kbd><kbd>]</kbd> Brush
           </div>
         </div>
       </section>
@@ -1180,124 +1189,103 @@
         <div class="sec">
           <div class="sec-head">
             <span class="sec-title">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path
-                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-              </svg>
-              Alat Editing
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+              Tools
             </span>
           </div>
 
           <div class="tools" id="tools">
-            <button class="tool-btn on" data-t="pick" title="Ambil warna kulit (I)">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M2 22l1-1h3l9-9" />
-                <path d="M3 21v-3l9-9" />
-                <path
-                  d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z" />
-              </svg>
-              Pipet Kulit <span class="k">I</span>
+            <button class="tool-btn on" data-t="pick" title="Eyedropper — Ambil sampel warna kulit (I)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z"/></svg>
+              Eyedropper <span class="k">I</span>
             </button>
-            <button class="tool-btn" data-t="erase" title="Hapus coretan mask (E)">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20" />
-                <path d="M6 11l7 7" />
-              </svg>
-              Hapus Mask <span class="k">E</span>
+            <button class="tool-btn" data-t="select" title="Direct Select (Cursor Putih) — Edit titik & kurva Pen Tool (A)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 3l14 11.5-6.5.7L9.2 21 5 3z" fill="#ffffff" stroke="currentColor" stroke-width="1.8"/></svg>
+              Direct Select <span class="k">A</span>
             </button>
 
-            <button class="tool-btn" data-t="brushP" title="Kuas lindungi — area tidak ikut digelapkan (B)">
+            <button class="tool-btn" data-t="penP" title="Pen Tool (Protect) — Bikin shape vector lindungi area (P)">
               <i class="sw sw-blue"></i>
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path
-                  d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z" />
-                <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
-              </svg>
-              Kuas Lindungi <span class="k">B</span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              Pen Protect <span class="k">P</span>
             </button>
-            <button class="tool-btn" data-t="brushF" title="Kuas paksa — area wajib digelapkan (F)">
+            <button class="tool-btn" data-t="penF" title="Pen Tool (Force) — Bikin shape vector paksa gelap">
               <i class="sw sw-red"></i>
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path
-                  d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z" />
-                <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
-              </svg>
-              Kuas Paksa <span class="k">F</span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              Pen Force
             </button>
 
-            <button class="tool-btn" data-t="fillP" title="Isi area warna flat buat dilindungi (G)">
+            <button class="tool-btn" data-t="brushP" title="Brush (Protect) — Coret area anti gelap (B)">
               <i class="sw sw-blue"></i>
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z" />
-                <path d="M5 2l5 5" />
-                <path d="M2 13h15" />
-                <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z" />
-              </svg>
-              Isi Lindungi <span class="k">G</span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+              Brush Protect <span class="k">B</span>
             </button>
-            <button class="tool-btn" data-t="fillF" title="Isi area warna flat buat dipaksa gelap">
+            <button class="tool-btn" data-t="brushF" title="Brush (Force) — Coret area wajib gelap (F)">
               <i class="sw sw-red"></i>
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z" />
-                <path d="M5 2l5 5" />
-                <path d="M2 13h15" />
-                <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z" />
-              </svg>
-              Isi Paksa
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
+              Brush Force <span class="k">F</span>
             </button>
 
-            <button class="tool-btn" data-t="penP" title="Pen Tool lindungi — seleksi presisi garis/kurva (P)">
+            <button class="tool-btn" data-t="fillP" title="Paint Bucket (Protect) — Isi area warna flat (G)">
               <i class="sw sw-blue"></i>
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M12 19l7-7 3 3-7 7-3-3z" />
-                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-                <path d="M2 2l7.586 7.586" />
-                <circle cx="11" cy="11" r="2" />
-              </svg>
-              Pen Lindungi <span class="k">P</span>
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z"/><path d="M5 2l5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z"/></svg>
+              Bucket Protect <span class="k">G</span>
             </button>
-            <button class="tool-btn" data-t="penF" title="Pen Tool paksa — seleksi presisi garis/kurva buat digelapkan">
+            <button class="tool-btn" data-t="fillF" title="Paint Bucket (Force) — Isi area warna flat wajib gelap">
               <i class="sw sw-red"></i>
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M12 19l7-7 3 3-7 7-3-3z" />
-                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-                <path d="M2 2l7.586 7.586" />
-                <circle cx="11" cy="11" r="2" />
-              </svg>
-              Pen Paksa
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z"/><path d="M5 2l5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z"/></svg>
+              Bucket Force
+            </button>
+
+            <button class="tool-btn" data-t="erase" title="Eraser — Hapus coretan Brush/Bucket mask (E)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20"/><path d="M6 11l7 7"/></svg>
+              Eraser <span class="k">E</span>
+            </button>
+            <button class="tool-btn" data-t="hand" title="Hand Tool — Geser kanvas (H / Space / Middle Click)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              Hand <span class="k">H</span>
             </button>
           </div>
 
           <p class="hint">
-            <b style="color:var(--blue)">Biru (Lindungi)</b> = anti gelap (misal baju/mata).
-            <b style="color:var(--red)">Merah (Paksa)</b> = wajib gelap walau warnanya beda.
+            <b style="color:var(--blue)">Protect (Biru)</b> = anti gelap (baju/mata).
+            <b style="color:var(--red)">Force (Merah)</b> = wajib gelap.
+            Shape Pen tetap hidup &amp; bisa diedit kapan aja pakai <b>Direct Select (A)</b>.
           </p>
 
           <div class="ctrl">
-            <div class="ctrl-top"><label for="b">Ukuran Kuas</label><span id="bv"></span></div>
-            <input type="range" id="b" min="2" max="120" value="18">
+            <div class="ctrl-top"><label for="b">Brush Size</label><span id="bv"></span></div>
+            <input type="range" id="b" min="2" max="140" value="18">
           </div>
 
           <div class="ctrl">
-            <div class="ctrl-top"><label for="t">Toleransi Isi (Bucket)</label><span id="tv"></span></div>
+            <div class="ctrl-top"><label for="t">Bucket Tolerance</label><span id="tv"></span></div>
             <input type="range" id="t" min="4" max="90" value="28">
           </div>
 
           <div class="row">
-            <button class="sm" id="clrMask" disabled title="Hapus semua mask manual, warna kulit tetap disimpan">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20" />
-              </svg>
-              Hapus Semua Mask
+            <button class="sm" id="clrMask" disabled title="Bersihkan semua mask (Brush & Pen), sampel warna tetap aman">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20"/></svg>
+              Clear Mask
             </button>
             <button class="sm danger" id="rst" disabled title="Reset warna sampel dan semua mask">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <polyline points="1 4 1 10 7 10" />
-                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
-              </svg>
-              Reset Total
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+              Reset All
             </button>
           </div>
+        </div>
+
+        <!-- Pen Shapes List (auto-shown when >= 1 shape exists) -->
+        <div class="sec" id="shapesSec" hidden>
+          <hr>
+          <div class="sec-head">
+            <span class="sec-title">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              Pen Mask Shapes
+            </span>
+            <span class="hint" id="shapeCount">0</span>
+          </div>
+          <div class="shape-list" id="shapeList"></div>
         </div>
 
         <hr>
@@ -1306,20 +1294,13 @@
         <div class="sec">
           <div class="sec-head">
             <span class="sec-title">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
-                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
-                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
-                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
-                <path
-                  d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
-              </svg>
-              Sampel Warna Kulit
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              Skin Samples
             </span>
             <span class="hint" id="sampleCount">0/6</span>
           </div>
           <div class="chips" id="chips"></div>
-          <p class="hint">Totol 2–4 titik (kulit terang &amp; area bayangan). Klik chip buat hapus.</p>
+          <p class="hint">Totol 2–4 titik (bagian terang &amp; bayangan). Klik chip buat hapus.</p>
         </div>
 
         <hr>
@@ -1328,18 +1309,8 @@
         <div class="sec">
           <div class="sec-head">
             <span class="sec-title">
-              <svg class="ic ic-sm" viewBox="0 0 24 24">
-                <line x1="4" y1="21" x2="4" y2="14" />
-                <line x1="4" y1="10" x2="4" y2="3" />
-                <line x1="12" y1="21" x2="12" y2="12" />
-                <line x1="12" y1="8" x2="12" y2="3" />
-                <line x1="20" y1="21" x2="20" y2="16" />
-                <line x1="20" y1="12" x2="20" y2="3" />
-                <line x1="1" y1="14" x2="7" y2="14" />
-                <line x1="9" y1="8" x2="15" y2="8" />
-                <line x1="17" y1="16" x2="23" y2="16" />
-              </svg>
-              Intensitas &amp; Preset
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+              Tone &amp; Presets
             </span>
           </div>
 
@@ -1359,38 +1330,36 @@
           </div>
 
           <div class="ctrl">
-            <div class="ctrl-top"><label for="d">Tingkat Gelap</label><span id="dv"></span></div>
+            <div class="ctrl-top"><label for="d">Darkness</label><span id="dv"></span></div>
             <input type="range" id="d" min="0" max="100" value="85">
           </div>
 
           <div class="ctrl">
-            <div class="ctrl-top"><label for="ds">Redam Saturasi</label><span id="dsv"></span></div>
+            <div class="ctrl-top"><label for="ds">Desaturate</label><span id="dsv"></span></div>
             <input type="range" id="ds" min="0" max="80" value="35">
           </div>
 
           <div class="ctrl">
-            <div class="ctrl-top"><label for="f">Kehalusan Tepi (Feather)</label><span id="fv"></span></div>
+            <div class="ctrl-top"><label for="f">Edge Feather</label><span id="fv"></span></div>
             <input type="range" id="f" min="0" max="100" value="35">
           </div>
 
           <details class="adv">
             <summary>
-              <span>Toleransi Deteksi Warna (HSV)</span>
-              <svg class="ic ic-sm chev" viewBox="0 0 24 24">
-                <polyline points="6 9 12 15 18 9" />
-              </svg>
+              <span>HSV Detection Tolerance</span>
+              <svg class="ic ic-sm chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
             </summary>
             <div class="adv-body">
               <div class="ctrl">
-                <div class="ctrl-top"><label for="h">Toleransi Hue (Warna)</label><span id="hv"></span></div>
+                <div class="ctrl-top"><label for="h">Hue Tolerance</label><span id="hv"></span></div>
                 <input type="range" id="h" min="2" max="60" value="14">
               </div>
               <div class="ctrl">
-                <div class="ctrl-top"><label for="s">Toleransi Saturasi</label><span id="sv"></span></div>
+                <div class="ctrl-top"><label for="s">Saturation Tolerance</label><span id="sv"></span></div>
                 <input type="range" id="s" min="5" max="100" value="30">
               </div>
               <div class="ctrl">
-                <div class="ctrl-top"><label for="v">Toleransi Kecerahan</label><span id="vv"></span></div>
+                <div class="ctrl-top"><label for="v">Brightness Tolerance</label><span id="vv"></span></div>
                 <input type="range" id="v" min="5" max="100" value="30">
               </div>
             </div>
@@ -1412,31 +1381,28 @@
     <div class="modal">
       <div class="modal-head">
         <h3>
-          <svg class="ic" viewBox="0 0 24 24">
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
-          </svg>
-          Shortcut &amp; Tips Cepat
+          <svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>
+          Shortcuts &amp; Controls
         </h3>
         <button class="icon-btn ghost" id="closeHelp" title="Tutup">
-          <svg class="ic" viewBox="0 0 24 24">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <ul class="sc-list">
         <li><span>Paste gambar dari clipboard</span><span><kbd>Ctrl</kbd> + <kbd>V</kbd></span></li>
+        <li><span>Zoom in / out ke arah cursor</span><span><kbd>Mouse Scroll</kbd></span></li>
+        <li><span>Fit to Screen</span><span><kbd>0</kbd> atau klik angka %</span></li>
+        <li><span>Geser kanvas (Pan / Hand)</span><span><kbd>Space</kbd>+Drag / <kbd>Middle Click</kbd> / <kbd>H</kbd></span></li>
         <li><span>Undo / Redo</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span></li>
-        <li><span>Pipet / Hapus Mask / Pen Tool</span><span><kbd>I</kbd> / <kbd>E</kbd> / <kbd>P</kbd></span></li>
-        <li><span>Kuas Lindungi / Kuas Paksa / Isi</span><span><kbd>B</kbd> / <kbd>F</kbd> / <kbd>G</kbd></span></li>
-        <li><span>Kecilkan / Besarkan Kuas</span><span><kbd>[</kbd> / <kbd>]</kbd></span></li>
-        <li><span>Geser Kanvas (Pan)</span><span>Tahan <kbd>Space</kbd> + Drag</span></li>
-        <li><span>Intip Gambar Asli (Before/After)</span><span>Tahan <kbd>\</kbd></span></li>
-        <li><span>Tampilkan / Sembunyikan Mask</span><span><kbd>M</kbd></span></li>
-        <li><span>Pen Tool: Kurva mulus</span><span>Klik &amp; Tahan lalu geser</span></li>
-        <li><span>Pen Tool: Terapkan / Undo titik / Batal</span><span><kbd>Enter</kbd> / <kbd>Bksp</kbd> /
-            <kbd>Esc</kbd></span></li>
+        <li><span>Eyedropper / Direct Select / Pen</span><span><kbd>I</kbd> / <kbd>A</kbd> / <kbd>P</kbd></span></li>
+        <li><span>Brush Protect / Force / Bucket / Eraser</span><span><kbd>B</kbd> / <kbd>F</kbd> / <kbd>G</kbd> / <kbd>E</kbd></span></li>
+        <li><span>Resize Brush</span><span><kbd>[</kbd> / <kbd>]</kbd></span></li>
+        <li><span>Hold Original / Toggle Mask Overlay</span><span>Tahan <kbd>\</kbd> / <kbd>M</kbd></span></li>
+        <li><span>Direct Select: Pisah handle kurva (cusp)</span><span><kbd>Alt</kbd> + Drag Handle</span></li>
+        <li><span>Direct Select: Toggle Smooth ↔ Corner</span><span>Double-click Anchor</span></li>
+        <li><span>Pen Tool: Tambah titik di garis/kurva</span><span>Klik tepat di garis shape</span></li>
+        <li><span>Pen Tool: Hapus titik anchor</span><span><kbd>Right Click</kbd> anchor / <kbd>Del</kbd></span></li>
+        <li><span>Pen Tool: Tutup shape terbuka</span><span>Klik titik awal / <kbd>Enter</kbd></span></li>
       </ul>
     </div>
   </div>
@@ -1454,8 +1420,11 @@
       var brushCursor = $('brushCursor');
       var colorLoupe = $('colorLoupe');
 
+      /* Image & Mask Buffers */
       var src = null, out = null;
-      var H = null, S = null, V = null, mask = null;
+      var H = null, S = null, V = null;
+      var rasterMask = null; // Uint8Array: Brush / Bucket / Eraser
+      var mask = null;       // Uint8Array: rasterMask + closed penShapes composited
       var samples = [];
       var raf = 0;
       var showOrig = false;
@@ -1465,37 +1434,48 @@
       var tool = 'pick';
       var origFilename = 'hasil';
 
-      var hist = [], hi = -1;
+      /* Viewport Transform (Photoshop-style Zoom & Pan) */
+      var view = { x: 0, y: 0, scale: 1 };
+      var MIN_SCALE = 0.2, MAX_SCALE = 8.0;
 
-      /* Pen Tool state */
-      var penPts = [];
-      var penDragging = false;
-      var penHover = null;
-      var lastPenClick = { time: 0, x: -999, y: -999 };
+      /* Live Editable Vector Pen Shapes */
+      var penShapes = [];    // [{ id, mode: 1|2|0, closed: bool, pts: [{x,y,inX,inY,outX,outY,smooth}] }]
+      var nextShapeId = 1;
+      var activeShapeIdx = -1;
+      var selectedPtIdx = -1;
+      var hoverInfo = null;  // { type: 'handle'|'anchor'|'close'|'segment'|'body', shapeIdx, ptIdx, handle, segIdx, t, x, y }
+      var penHoverPt = null; // [ix, iy]
+      var dragOp = null;     // { kind: 'penPlace'|'anchor'|'handle'|'shape', ... }
+      var lastAnchorClick = { time: 0, shapeIdx: -1, ptIdx: -1 };
       var offCv = document.createElement('canvas');
       var offCtx = offCv.getContext('2d', { willReadFrequently: true });
 
-      /* Pan & Cursor state */
+      /* History */
+      var hist = [], hi = -1;
+
+      /* Pan & Pointer state */
       var spaceDown = false;
       var panning = false;
       var panStart = null;
-      var pointerOnCv = false;
+      var pointerInStage = false;
       var lastClient = { x: 0, y: 0 };
       var brushPreviewTimer = 0;
 
-      /* Tool tips copywriting */
+      /* Active Tool Tips */
       var TOOL_TIPS = {
-        pick: 'Pipet Kulit: Klik 2–4 titik di kulit karakter (terang & bayangan).',
-        erase: 'Hapus Mask: Gosok area yang mau dibersihin dari mask biru/merah.',
-        brushP: 'Kuas Lindungi (Biru): Coret area seperti baju/mata biar nggak ikut gelap.',
-        brushF: 'Kuas Paksa (Merah): Coret area kulit yang kelewat biar wajib ikut gelap.',
-        fillP: 'Isi Lindungi (Biru): Klik 1 area warna flat (misal baju) buat langsung dilindungi.',
-        fillF: 'Isi Paksa (Merah): Klik 1 area warna flat buat langsung dipaksa gelap.',
-        penP: 'Pen Lindungi (Biru): Klik buat garis lurus, klik+geser buat kurva. Klik titik awal / Enter buat terapkan.',
-        penF: 'Pen Paksa (Merah): Klik buat garis lurus, klik+geser buat kurva. Klik titik awal / Enter buat terapkan.'
+        pick: 'Eyedropper: Klik 2–4 titik di kulit (bagian terang & bayangan).',
+        select: 'Direct Select (A): Drag titik/handle kurva · Alt+Drag = pisah handle · Dobel-klik titik = Smooth/Corner · Drag isi = geser shape.',
+        penP: 'Pen Protect (Biru): Klik = lurus, Klik+Drag = kurva · Klik garis shape = tambah titik · Klik titik awal / Enter = tutup.',
+        penF: 'Pen Force (Merah): Klik = lurus, Klik+Drag = kurva · Klik garis shape = tambah titik · Klik titik awal / Enter = tutup.',
+        brushP: 'Brush Protect (Biru): Coret area seperti baju/mata biar anti gelap.',
+        brushF: 'Brush Force (Merah): Coret area yang wajib ikut gelap.',
+        fillP: 'Bucket Protect (Biru): Klik 1 area warna flat buat langsung dilindungi.',
+        fillF: 'Bucket Force (Merah): Klik 1 area warna flat buat langsung dipaksa gelap.',
+        erase: 'Eraser: Hapus coretan Brush/Bucket mask (shape Pen bisa diedit/dihapus lewat Direct Select).',
+        hand: 'Hand Tool: Drag bebas buat geser kanvas · Scroll mouse buat zoom.'
       };
 
-      /* Toast helper */
+      /* Toast */
       var toastTimer = 0;
       function toast(msg) {
         var el = $('toast');
@@ -1505,7 +1485,7 @@
         toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
 
-      /* Theme toggle */
+      /* Theme Toggle */
       var savedTheme = localStorage.getItem('penghitaman_theme');
       if (savedTheme === 'light' || savedTheme === 'dark') {
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -1524,7 +1504,20 @@
         updateThemeIcon();
       };
 
-      /* Color math */
+      /* Helpers */
+      function cloneShapes(arr) {
+        return arr.map(function (sh) {
+          return {
+            id: sh.id,
+            mode: sh.mode,
+            closed: sh.closed,
+            pts: sh.pts.map(function (p) {
+              return { x: p.x, y: p.y, inX: p.inX, inY: p.inY, outX: p.outX, outY: p.outY, smooth: !!p.smooth };
+            })
+          };
+        });
+      }
+
       function rgb2hsv(r, g, b) {
         r /= 255; g /= 255; b /= 255;
         var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
@@ -1554,14 +1547,69 @@
         return '#' + f(r) + f(g) + f(b);
       }
 
+      function isBrushTool(t) { return t === 'brushP' || t === 'brushF' || t === 'erase'; }
+      function isPenTool(t) { return t === 'penP' || t === 'penF'; }
+      function isVectorTool(t) { return isPenTool(t) || t === 'select'; }
+
+      /* Viewport Transform & Coordinates */
+      function applyTransform() {
+        if (!src) return;
+        canvasBox.style.transform = 'translate(' + view.x.toFixed(2) + 'px,' + view.y.toFixed(2) + 'px) scale(' + view.scale + ')';
+        $('zv').textContent = Math.round(view.scale * 100) + '%';
+        updateBtns();
+        drawOverlay();
+        if (pointerInStage) updateCursorVisuals(lastClient.x, lastClient.y, false);
+      }
+
+      function fitView() {
+        if (!src) return;
+        var sw = stage.clientWidth || 640;
+        var sh = stage.clientHeight || 480;
+        var pad = 28;
+        var fitScale = Math.min((sw - pad * 2) / cv.width, (sh - pad * 2) / cv.height, 1.5);
+        view.scale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, fitScale));
+        view.x = (sw - cv.width * view.scale) / 2;
+        view.y = (sh - cv.height * view.scale) / 2;
+        applyTransform();
+      }
+
+      function zoomAt(nextScale, clientX, clientY) {
+        if (!src) return;
+        nextScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, nextScale));
+        var stRc = stage.getBoundingClientRect();
+        var mx = clientX - stRc.left;
+        var my = clientY - stRc.top;
+        var ix = (mx - view.x) / view.scale;
+        var iy = (my - view.y) / view.scale;
+        view.scale = nextScale;
+        view.x = mx - ix * view.scale;
+        view.y = my - iy * view.scale;
+        applyTransform();
+      }
+
+      function zoomCenter(factor) {
+        var stRc = stage.getBoundingClientRect();
+        zoomAt(view.scale * factor, stRc.left + stRc.width / 2, stRc.top + stRc.height / 2);
+      }
+
+      function clientToImg(clientX, clientY) {
+        var stRc = stage.getBoundingClientRect();
+        return [
+          (clientX - stRc.left - view.x) / view.scale,
+          (clientY - stRc.top - view.y) / view.scale
+        ];
+      }
+
       /* History (Undo / Redo) */
       function snap() {
         hist = hist.slice(0, hi + 1);
         hist.push({
           s: samples.map(function (a) { return a.slice(); }),
-          m: mask.slice()
+          r: rasterMask.slice(),
+          p: cloneShapes(penShapes),
+          a: activeShapeIdx
         });
-        if (hist.length > 40) hist.shift();
+        if (hist.length > 45) hist.shift();
         hi = hist.length - 1;
         updateBtns();
       }
@@ -1569,10 +1617,17 @@
       function restore() {
         var st = hist[hi];
         samples = st.s.map(function (a) { return a.slice(); });
-        mask = st.m.slice();
+        rasterMask = st.r.slice();
+        penShapes = cloneShapes(st.p);
+        activeShapeIdx = st.a < penShapes.length ? st.a : (penShapes.length - 1);
+        selectedPtIdx = -1;
+        rebuildMask();
         renderChips();
+        renderShapeList();
+        updatePenBar();
         updateBtns();
         draw();
+        drawOverlay();
       }
 
       function undo() { if (hi > 0) { hi--; restore(); } }
@@ -1587,14 +1642,70 @@
         $('copyBtn').disabled = !hasImg;
         $('rst').disabled = !hasImg;
         $('clrMask').disabled = !hasImg;
-        $('zIn').disabled = !hasImg || +$('z').value >= 400;
-        $('zOut').disabled = !hasImg || +$('z').value <= 100;
+        $('zIn').disabled = !hasImg || view.scale >= MAX_SCALE - 0.01;
+        $('zOut').disabled = !hasImg || view.scale <= MIN_SCALE + 0.01;
+        $('zFit').disabled = !hasImg;
       }
 
-      /* Image Loading */
+      /* Composite Raster Mask + Live Closed Vector Shapes */
+      function traceShapePath(c, sh, sx, sy, ox, oy) {
+        var pts = sh.pts;
+        if (!pts.length) return;
+        c.beginPath();
+        c.moveTo(ox + pts[0].x * sx, oy + pts[0].y * sy);
+        for (var i = 1; i < pts.length; i++) {
+          var a = pts[i - 1], b = pts[i];
+          c.bezierCurveTo(
+            ox + a.outX * sx, oy + a.outY * sy,
+            ox + b.inX * sx, oy + b.inY * sy,
+            ox + b.x * sx, oy + b.y * sy
+          );
+        }
+        if (sh.closed && pts.length >= 3) {
+          var last = pts[pts.length - 1], first = pts[0];
+          c.bezierCurveTo(
+            ox + last.outX * sx, oy + last.outY * sy,
+            ox + first.inX * sx, oy + first.inY * sy,
+            ox + first.x * sx, oy + first.y * sy
+          );
+          c.closePath();
+        }
+      }
+
+      function rebuildMask() {
+        if (!src) return;
+        mask.set(rasterMask);
+        var W = cv.width, Hh = cv.height;
+        var hasClosed = false;
+        for (var i = 0; i < penShapes.length; i++) {
+          if (penShapes[i].closed && penShapes[i].pts.length >= 3) { hasClosed = true; break; }
+        }
+        if (!hasClosed) return;
+
+        if (offCv.width !== W || offCv.height !== Hh) {
+          offCv.width = W;
+          offCv.height = Hh;
+        }
+        var N = W * Hh;
+        for (var si = 0; si < penShapes.length; si++) {
+          var sh = penShapes[si];
+          if (!sh.closed || sh.pts.length < 3) continue;
+          offCtx.clearRect(0, 0, W, Hh);
+          traceShapePath(offCtx, sh, 1, 1, 0, 0);
+          offCtx.fillStyle = '#ffffff';
+          offCtx.fill();
+          var data = offCtx.getImageData(0, 0, W, Hh).data;
+          var mVal = sh.mode;
+          for (var pi = 0; pi < N; pi++) {
+            if (data[pi * 4 + 3] >= 128) mask[pi] = mVal;
+          }
+        }
+      }
+
+      /* Load Image */
       function load(file) {
         if (!file || file.type.indexOf('image') !== 0) {
-          toast('File bukan gambar ya, pilih PNG/JPG/WebP.');
+          toast('File bukan gambar ya — pilih PNG/JPG/WebP.');
           return;
         }
         origFilename = (file.name ? file.name.replace(/\.[^.]+$/, '') : 'gambar') + '-hitam';
@@ -1604,6 +1715,8 @@
           var k = Math.min(1, MAX / Math.max(img.width, img.height));
           cv.width = Math.round(img.width * k);
           cv.height = Math.round(img.height * k);
+          cv.style.width = cv.width + 'px';
+          cv.style.height = cv.height + 'px';
           ctx.drawImage(img, 0, 0, cv.width, cv.height);
           src = ctx.getImageData(0, 0, cv.width, cv.height);
           out = ctx.createImageData(cv.width, cv.height);
@@ -1616,9 +1729,12 @@
             var p = rgb2hsv(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
             H[i] = p[0]; S[i] = p[1]; V[i] = p[2];
           }
+          rasterMask = new Uint8Array(N);
           mask = new Uint8Array(N);
           samples = [];
-          penPts = [];
+          penShapes = [];
+          activeShapeIdx = -1;
+          selectedPtIdx = -1;
           hist = [];
           hi = -1;
           snap();
@@ -1628,18 +1744,19 @@
           canvasBox.style.display = 'block';
           $('dimTag').textContent = cv.width + ' × ' + cv.height;
           $('dimTag').hidden = false;
-          $('z').value = 100;
-          applyZoom();
-          renderChips();
-          updatePenUI();
-          draw();
+
           syncOverlaySize();
-          toast('Gambar siap! Sekarang totol warna kulit pakai Pipet.');
+          fitView();
+          renderChips();
+          renderShapeList();
+          updatePenBar();
+          draw();
+          toast('Gambar masuk! Totol warna kulit pakai Eyedropper.');
         };
         img.src = url;
       }
 
-      /* High-performance zero-allocation Render */
+      /* Render (zero-allocation pixel loop) */
       function render(clean) {
         raf = 0;
         if (!src) return;
@@ -1733,7 +1850,7 @@
         c.innerHTML = '';
         $('sampleCount').textContent = samples.length + '/' + MAX_SAMPLES;
         if (!samples.length) {
-          c.innerHTML = '<span class="hint">Belum ada sampel. Pakai <b>Pipet Kulit</b> dulu.</span>';
+          c.innerHTML = '<span class="hint">Belum ada sampel. Pakai <b>Eyedropper</b> dulu.</span>';
           return;
         }
         samples.forEach(function (p, idx) {
@@ -1753,91 +1870,586 @@
         });
       }
 
-      /* Coordinate Helpers */
-      function getScale() {
-        var rc = cv.getBoundingClientRect();
-        return rc.width ? rc.width / cv.width : 1;
+      /* Pen Shapes Sidebar List */
+      function renderShapeList() {
+        var sec = $('shapesSec');
+        var list = $('shapeList');
+        $('shapeCount').textContent = penShapes.length;
+        sec.hidden = penShapes.length === 0;
+        list.innerHTML = '';
+
+        penShapes.forEach(function (sh, idx) {
+          var item = document.createElement('div');
+          item.className = 'shape-item' + (idx === activeShapeIdx ? ' sel' : '');
+          var swClass = sh.mode === 1 ? 'sw-blue' : sh.mode === 2 ? 'sw-red' : 'sw-amber';
+          var modeLabel = sh.mode === 1 ? 'Protect' : sh.mode === 2 ? 'Force' : 'Cutout';
+          item.innerHTML =
+            '<div class="shape-item-l">' +
+              '<i class="sw ' + swClass + '"></i>' +
+              '<span>Shape #' + sh.id + ' (' + modeLabel + ')</span>' +
+            '</div>' +
+            '<div class="shape-item-r">' +
+              '<span class="shape-tag">' + (sh.closed ? sh.pts.length + ' pts' : 'Open · ' + sh.pts.length) + '</span>' +
+            '</div>';
+          item.onclick = function () {
+            activeShapeIdx = idx;
+            selectedPtIdx = -1;
+            if (!isVectorTool(tool)) setTool(sh.closed ? 'select' : (sh.mode === 1 ? 'penP' : 'penF'));
+            renderShapeList();
+            updatePenBar();
+            drawOverlay();
+          };
+          list.appendChild(item);
+        });
       }
 
-      function pt(e) {
-        var rc = cv.getBoundingClientRect();
-        return [
-          (e.clientX - rc.left) * cv.width / rc.width,
-          (e.clientY - rc.top) * cv.height / rc.height
-        ];
+      /* Floating Pen Bar */
+      function updatePenBar() {
+        var bar = $('penBar');
+        var sh = (activeShapeIdx >= 0 && activeShapeIdx < penShapes.length) ? penShapes[activeShapeIdx] : null;
+        var show = !!(src && sh && isVectorTool(tool));
+        bar.hidden = !show;
+        if (!show) return;
+
+        var swClass = sh.mode === 1 ? 'sw-blue' : sh.mode === 2 ? 'sw-red' : 'sw-amber';
+        $('penDot').className = 'sw ' + swClass;
+        $('penCountText').textContent = (sh.closed ? 'Shape #' + sh.id : 'Open Path') + ' · ' + sh.pts.length + ' pts';
+
+        Array.prototype.forEach.call($('penModePills').children, function (b) {
+          b.classList.toggle('m-on', +b.getAttribute('data-m') === sh.mode);
+        });
+
+        $('penCloseBtn').hidden = sh.closed;
+        $('penCloseBtn').disabled = sh.pts.length < 3;
+        $('penToggleSmooth').hidden = !(selectedPtIdx >= 0 && selectedPtIdx < sh.pts.length);
+        $('penUndoPt').hidden = !(sh.pts.length > 0 && (!sh.closed || (selectedPtIdx >= 0 && sh.pts.length > 3)));
+        $('penNewBtn').hidden = !(sh.closed && isPenTool(tool));
       }
 
-      function isBrushTool(t) {
-        return t === 'brushP' || t === 'brushF' || t === 'erase';
+      /* Vector Math: Cubic Bézier & Hit-Testing */
+      function evalCubic(a, b, t) {
+        var mt = 1 - t, mt2 = mt * mt, t2 = t * t;
+        var k0 = mt2 * mt, k1 = 3 * mt2 * t, k2 = 3 * mt * t2, k3 = t2 * t;
+        return {
+          x: k0 * a.x + k1 * a.outX + k2 * b.inX + k3 * b.x,
+          y: k0 * a.y + k1 * a.outY + k2 * b.inY + k3 * b.y
+        };
       }
 
-      function isPenTool(t) {
-        return t === 'penP' || t === 'penF';
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function insertAnchorOnSegment(sh, segIdx, t) {
+        var pts = sh.pts;
+        var a = pts[segIdx];
+        var nextIdx = (segIdx + 1) % pts.length;
+        var b = pts[nextIdx];
+
+        var q0x = lerp(a.x, a.outX, t), q0y = lerp(a.y, a.outY, t);
+        var q1x = lerp(a.outX, b.inX, t), q1y = lerp(a.outY, b.inY, t);
+        var q2x = lerp(b.inX, b.x, t), q2y = lerp(b.inY, b.y, t);
+
+        var r0x = lerp(q0x, q1x, t), r0y = lerp(q0y, q1y, t);
+        var r1x = lerp(q1x, q2x, t), r1y = lerp(q1y, q2y, t);
+
+        var sx = lerp(r0x, r1x, t), sy = lerp(r0y, r1y, t);
+
+        var hadCurve = Math.hypot(a.outX - a.x, a.outY - a.y) > 0.5 || Math.hypot(b.inX - b.x, b.inY - b.y) > 0.5;
+        if (hadCurve) {
+          a.outX = q0x; a.outY = q0y;
+          b.inX = q2x; b.inY = q2y;
+        }
+        var newPt = {
+          x: sx, y: sy,
+          inX: hadCurve ? r0x : sx, inY: hadCurve ? r0y : sy,
+          outX: hadCurve ? r1x : sx, outY: hadCurve ? r1y : sy,
+          smooth: hadCurve
+        };
+        pts.splice(segIdx + 1, 0, newPt);
+        return segIdx + 1;
       }
 
-      /* Visible Brush Cursor & Eyedropper Loupe */
+      function toggleAnchorSmooth(sh, idx) {
+        var pts = sh.pts, cur = pts[idx];
+        if (!cur) return;
+        var hasHandles = Math.hypot(cur.outX - cur.x, cur.outY - cur.y) > 1.5 || Math.hypot(cur.inX - cur.x, cur.inY - cur.y) > 1.5;
+        if (hasHandles) {
+          cur.inX = cur.x; cur.inY = cur.y;
+          cur.outX = cur.x; cur.outY = cur.y;
+          cur.smooth = false;
+        } else {
+          var prev = pts[(idx - 1 + pts.length) % pts.length];
+          var next = pts[(idx + 1) % pts.length];
+          var tx = next.x - prev.x, ty = next.y - prev.y;
+          var tLen = Math.hypot(tx, ty) || 1;
+          var ux = tx / tLen, uy = ty / tLen;
+          var dPrev = Math.hypot(cur.x - prev.x, cur.y - prev.y) * 0.28;
+          var dNext = Math.hypot(next.x - cur.x, next.y - cur.y) * 0.28;
+          cur.inX = cur.x - ux * dPrev;
+          cur.inY = cur.y - uy * dPrev;
+          cur.outX = cur.x + ux * dNext;
+          cur.outY = cur.y + uy * dNext;
+          cur.smooth = true;
+        }
+      }
+
+      function hitTestVector(ix, iy, forSelect) {
+        var tolAnchor = 10 / view.scale;
+        var tolHandle = 9 / view.scale;
+        var tolSeg = 8 / view.scale;
+
+        /* 1. Close-path snap when drawing open path in Pen Tool */
+        if (!forSelect && activeShapeIdx >= 0 && penShapes[activeShapeIdx]) {
+          var act = penShapes[activeShapeIdx];
+          if (!act.closed && act.pts.length >= 3) {
+            if (Math.hypot(ix - act.pts[0].x, iy - act.pts[0].y) <= 13 / view.scale) {
+              return { type: 'close', shapeIdx: activeShapeIdx, ptIdx: 0 };
+            }
+          }
+        }
+
+        /* 2. Handles of active shape (Direct Select or Ctrl-edit) */
+        if (forSelect && activeShapeIdx >= 0 && penShapes[activeShapeIdx]) {
+          var sh = penShapes[activeShapeIdx];
+          for (var i = 0; i < sh.pts.length; i++) {
+            var p = sh.pts[i];
+            if (Math.hypot(p.outX - p.x, p.outY - p.y) > 0.5 && Math.hypot(ix - p.outX, iy - p.outY) <= tolHandle) {
+              return { type: 'handle', shapeIdx: activeShapeIdx, ptIdx: i, handle: 'out' };
+            }
+            if (Math.hypot(p.inX - p.x, p.inY - p.y) > 0.5 && Math.hypot(ix - p.inX, iy - p.inY) <= tolHandle) {
+              return { type: 'handle', shapeIdx: activeShapeIdx, ptIdx: i, handle: 'in' };
+            }
+          }
+        }
+
+        /* 3. Anchors (check active shape first, then others in reverse order) */
+        var order = [];
+        if (activeShapeIdx >= 0 && activeShapeIdx < penShapes.length) order.push(activeShapeIdx);
+        for (var si = penShapes.length - 1; si >= 0; si--) {
+          if (si !== activeShapeIdx) order.push(si);
+        }
+
+        for (var oi = 0; oi < order.length; oi++) {
+          var sIdx = order[oi], sObj = penShapes[sIdx];
+          for (var pi = 0; pi < sObj.pts.length; pi++) {
+            var ap = sObj.pts[pi];
+            if (Math.hypot(ix - ap.x, iy - ap.y) <= tolAnchor) {
+              return { type: 'anchor', shapeIdx: sIdx, ptIdx: pi };
+            }
+          }
+        }
+
+        /* 4. Segments (curve/line edges) */
+        var bestSeg = null, bestD = tolSeg;
+        for (var oi2 = 0; oi2 < order.length; oi2++) {
+          var sIdx2 = order[oi2], sObj2 = penShapes[sIdx2];
+          var count = sObj2.closed ? sObj2.pts.length : sObj2.pts.length - 1;
+          for (var seg = 0; seg < count; seg++) {
+            var a = sObj2.pts[seg], b = sObj2.pts[(seg + 1) % sObj2.pts.length];
+            for (var step = 1; step <= 19; step++) {
+              var t = step / 20;
+              var q = evalCubic(a, b, t);
+              var d = Math.hypot(ix - q.x, iy - q.y);
+              if (d < bestD) {
+                bestD = d;
+                bestSeg = { type: 'segment', shapeIdx: sIdx2, segIdx: seg, t: t, x: q.x, y: q.y };
+              }
+            }
+          }
+        }
+        if (bestSeg) return bestSeg;
+
+        /* 5. Shape interior (for Direct Select to select/move whole shape) */
+        if (forSelect) {
+          for (var oi3 = 0; oi3 < order.length; oi3++) {
+            var sIdx3 = order[oi3], sObj3 = penShapes[sIdx3];
+            if (!sObj3.closed || sObj3.pts.length < 3) continue;
+            traceShapePath(offCtx, sObj3, 1, 1, 0, 0);
+            if (offCtx.isPointInPath(ix, iy)) {
+              return { type: 'body', shapeIdx: sIdx3 };
+            }
+          }
+        }
+        return null;
+      }
+
+      /* Stage-space HiDPI Overlay Renderer */
+      function syncOverlaySize() {
+        var dpr = window.devicePixelRatio || 1;
+        var w = Math.max(1, Math.round(stage.clientWidth * dpr));
+        var h = Math.max(1, Math.round(stage.clientHeight * dpr));
+        if (ovCv.width !== w || ovCv.height !== h) {
+          ovCv.width = w;
+          ovCv.height = h;
+        }
+        drawOverlay();
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(function () { syncOverlaySize(); }).observe(stage);
+      }
+      window.addEventListener('resize', syncOverlaySize);
+
+      function drawOverlay() {
+        var W = ovCv.width, Hh = ovCv.height;
+        ovCtx.clearRect(0, 0, W, Hh);
+        if (!src || showOrig || penShapes.length === 0) return;
+
+        var dpr = window.devicePixelRatio || 1;
+        var sx = view.scale * dpr;
+        var sy = view.scale * dpr;
+        var ox = view.x * dpr;
+        var oy = view.y * dpr;
+        var vecMode = isVectorTool(tool);
+
+        ovCtx.save();
+
+        for (var si = 0; si < penShapes.length; si++) {
+          var sh = penShapes[si];
+          var isAct = si === activeShapeIdx;
+          var col = sh.mode === 1 ? '#60a5fa' : sh.mode === 2 ? '#f87171' : '#fbbf24';
+          var fillCol = sh.mode === 1 ? 'rgba(59,130,246,0.18)' : sh.mode === 2 ? 'rgba(239,68,68,0.18)' : 'rgba(245,158,11,0.16)';
+
+          /* If user switched to Brush/Eyedropper, show open paths as subtle dashed guide so they know it's safe! */
+          if (!vecMode && sh.closed) continue;
+
+          /* Preview fill for open path with >=3 points */
+          if (!sh.closed && sh.pts.length >= 3) {
+            ovCtx.beginPath();
+            ovCtx.moveTo(ox + sh.pts[0].x * sx, oy + sh.pts[0].y * sy);
+            for (var f = 1; f < sh.pts.length; f++) {
+              var fa = sh.pts[f - 1], fb = sh.pts[f];
+              ovCtx.bezierCurveTo(ox + fa.outX * sx, oy + fa.outY * sy, ox + fb.inX * sx, oy + fb.inY * sy, ox + fb.x * sx, oy + fb.y * sy);
+            }
+            var fl = sh.pts[sh.pts.length - 1], ff = sh.pts[0];
+            ovCtx.bezierCurveTo(ox + fl.outX * sx, oy + fl.outY * sy, ox + ff.inX * sx, oy + ff.inY * sy, ox + ff.x * sx, oy + ff.y * sy);
+            ovCtx.closePath();
+            ovCtx.fillStyle = fillCol;
+            ovCtx.fill();
+          }
+
+          /* Stroke outline */
+          if (sh.pts.length >= 2) {
+            traceShapePath(ovCtx, sh, sx, sy, ox, oy);
+            if (!vecMode) ovCtx.setLineDash([5 * dpr, 5 * dpr]);
+            ovCtx.lineWidth = (isAct ? 3.2 : 2.2) * dpr;
+            ovCtx.strokeStyle = 'rgba(0,0,0,0.65)';
+            ovCtx.stroke();
+            ovCtx.lineWidth = (isAct ? 1.8 : 1.2) * dpr;
+            ovCtx.strokeStyle = isAct ? col : 'rgba(255,255,255,0.55)';
+            ovCtx.stroke();
+            ovCtx.setLineDash([]);
+          }
+
+          if (!vecMode) {
+            /* Subtle anchor dots on open path while on another tool */
+            for (var p0i = 0; p0i < sh.pts.length; p0i++) {
+              var p0 = sh.pts[p0i];
+              ovCtx.beginPath();
+              ovCtx.arc(ox + p0.x * sx, oy + p0.y * sy, 3 * dpr, 0, Math.PI * 2);
+              ovCtx.fillStyle = col;
+              ovCtx.fill();
+            }
+            continue;
+          }
+
+          /* Rubber-band line when actively drawing an open path in Pen Tool */
+          if (isAct && !sh.closed && isPenTool(tool) && penHoverPt && !dragOp && sh.pts.length > 0) {
+            var lp = sh.pts[sh.pts.length - 1];
+            var snapClose = hoverInfo && hoverInfo.type === 'close';
+            var tx = snapClose ? sh.pts[0].x : penHoverPt[0];
+            var ty = snapClose ? sh.pts[0].y : penHoverPt[1];
+            ovCtx.beginPath();
+            ovCtx.setLineDash([5 * dpr, 4 * dpr]);
+            ovCtx.moveTo(ox + lp.x * sx, oy + lp.y * sy);
+            if (snapClose) {
+              ovCtx.bezierCurveTo(ox + lp.outX * sx, oy + lp.outY * sy, ox + sh.pts[0].inX * sx, oy + sh.pts[0].inY * sy, ox + tx * sx, oy + ty * sy);
+            } else {
+              ovCtx.bezierCurveTo(ox + lp.outX * sx, oy + lp.outY * sy, ox + tx * sx, oy + ty * sy, ox + tx * sx, oy + ty * sy);
+            }
+            ovCtx.lineWidth = 1.5 * dpr;
+            ovCtx.strokeStyle = '#ffffff';
+            ovCtx.stroke();
+            ovCtx.setLineDash([]);
+          }
+
+          /* Handles (shown for active shape) */
+          if (isAct) {
+            for (var k = 0; k < sh.pts.length; k++) {
+              var ptItem = sh.pts[k];
+              var hasOut = Math.hypot(ptItem.outX - ptItem.x, ptItem.outY - ptItem.y) > 0.5;
+              var hasIn = Math.hypot(ptItem.inX - ptItem.x, ptItem.inY - ptItem.y) > 0.5;
+              if (!hasOut && !hasIn) continue;
+
+              ovCtx.beginPath();
+              if (hasIn) {
+                ovCtx.moveTo(ox + ptItem.x * sx, oy + ptItem.y * sy);
+                ovCtx.lineTo(ox + ptItem.inX * sx, oy + ptItem.inY * sy);
+              }
+              if (hasOut) {
+                ovCtx.moveTo(ox + ptItem.x * sx, oy + ptItem.y * sy);
+                ovCtx.lineTo(ox + ptItem.outX * sx, oy + ptItem.outY * sy);
+              }
+              ovCtx.lineWidth = 1.2 * dpr;
+              ovCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+              ovCtx.stroke();
+
+              var handles = [];
+              if (hasIn) handles.push({ x: ptItem.inX, y: ptItem.inY, h: 'in' });
+              if (hasOut) handles.push({ x: ptItem.outX, y: ptItem.outY, h: 'out' });
+              handles.forEach(function (hd) {
+                var isHov = hoverInfo && hoverInfo.type === 'handle' && hoverInfo.shapeIdx === si && hoverInfo.ptIdx === k && hoverInfo.handle === hd.h;
+                ovCtx.beginPath();
+                ovCtx.arc(ox + hd.x * sx, oy + hd.y * sy, (isHov ? 5 : 3.6) * dpr, 0, Math.PI * 2);
+                ovCtx.fillStyle = isHov ? '#fbbf24' : '#ffffff';
+                ovCtx.fill();
+                ovCtx.lineWidth = 1.4 * dpr;
+                ovCtx.strokeStyle = '#111827';
+                ovCtx.stroke();
+              });
+            }
+          }
+
+          /* Anchor Points */
+          for (var m = 0; m < sh.pts.length; m++) {
+            var ap = sh.pts[m];
+            var isSelPt = isAct && m === selectedPtIdx;
+            var isCloseHov = isAct && m === 0 && hoverInfo && hoverInfo.type === 'close';
+            var isPtHov = hoverInfo && hoverInfo.type === 'anchor' && hoverInfo.shapeIdx === si && hoverInfo.ptIdx === m;
+
+            if (isCloseHov) {
+              ovCtx.beginPath();
+              ovCtx.arc(ox + ap.x * sx, oy + ap.y * sy, 11 * dpr, 0, Math.PI * 2);
+              ovCtx.fillStyle = 'rgba(255,255,255,0.28)';
+              ovCtx.fill();
+            }
+
+            if (isAct || isPtHov) {
+              var sz = (isCloseHov ? 6.5 : isSelPt || isPtHov ? 5.2 : 4) * dpr;
+              if (ap.smooth) {
+                ovCtx.beginPath();
+                ovCtx.arc(ox + ap.x * sx, oy + ap.y * sy, sz, 0, Math.PI * 2);
+              } else {
+                ovCtx.beginPath();
+                ovCtx.rect(ox + ap.x * sx - sz, oy + ap.y * sy - sz, sz * 2, sz * 2);
+              }
+              ovCtx.fillStyle = isSelPt ? col : (m === 0 && !sh.closed ? '#ffffff' : (isPtHov ? '#fbbf24' : '#ffffff'));
+              ovCtx.fill();
+              ovCtx.lineWidth = 1.8 * dpr;
+              ovCtx.strokeStyle = isSelPt ? '#ffffff' : (isAct ? col : '#111827');
+              ovCtx.stroke();
+            }
+          }
+        }
+
+        /* Hover '+' indicator on segment when in Pen Tool (only when not actively drawing an open path) */
+        var hasOpenActive = activeShapeIdx >= 0 && penShapes[activeShapeIdx] && !penShapes[activeShapeIdx].closed;
+        if (isPenTool(tool) && !hasOpenActive && hoverInfo && hoverInfo.type === 'segment' && !dragOp) {
+          var hx = ox + hoverInfo.x * sx, hy = oy + hoverInfo.y * sy;
+          ovCtx.beginPath();
+          ovCtx.arc(hx, hy, 7 * dpr, 0, Math.PI * 2);
+          ovCtx.fillStyle = '#22c55e';
+          ovCtx.fill();
+          ovCtx.lineWidth = 1.5 * dpr;
+          ovCtx.strokeStyle = '#ffffff';
+          ovCtx.stroke();
+          ovCtx.beginPath();
+          ovCtx.moveTo(hx - 3.5 * dpr, hy);
+          ovCtx.lineTo(hx + 3.5 * dpr, hy);
+          ovCtx.moveTo(hx, hy - 3.5 * dpr);
+          ovCtx.lineTo(hx, hy + 3.5 * dpr);
+          ovCtx.stroke();
+        }
+
+        ovCtx.restore();
+      }
+
+      /* Pen Bar Actions */
+      $('penModePills').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (!b || activeShapeIdx < 0) return;
+        var sh = penShapes[activeShapeIdx];
+        sh.mode = +b.getAttribute('data-m');
+        rebuildMask();
+        snap();
+        renderShapeList();
+        updatePenBar();
+        draw();
+        drawOverlay();
+      });
+
+      function closeActiveShape() {
+        if (activeShapeIdx < 0) return;
+        var sh = penShapes[activeShapeIdx];
+        if (!sh || sh.closed || sh.pts.length < 3) return;
+        sh.closed = true;
+        rebuildMask();
+        snap();
+        renderShapeList();
+        updatePenBar();
+        draw();
+        drawOverlay();
+        toast('Shape ditutup & mask aktif! Tekan A (Direct Select) buat edit titik/kurva kapan aja.');
+      }
+
+      $('penCloseBtn').onclick = closeActiveShape;
+
+      $('penToggleSmooth').onclick = function () {
+        if (activeShapeIdx < 0 || selectedPtIdx < 0) return;
+        toggleAnchorSmooth(penShapes[activeShapeIdx], selectedPtIdx);
+        rebuildMask();
+        snap();
+        draw();
+        drawOverlay();
+      };
+
+      function deleteActiveAnchor() {
+        if (activeShapeIdx < 0) return;
+        var sh = penShapes[activeShapeIdx];
+        if (!sh || sh.pts.length === 0) return;
+        if (!sh.closed) {
+          sh.pts.pop();
+          if (sh.pts.length === 0) {
+            penShapes.splice(activeShapeIdx, 1);
+            activeShapeIdx = penShapes.length - 1;
+          }
+        } else if (selectedPtIdx >= 0 && sh.pts.length > 3) {
+          sh.pts.splice(selectedPtIdx, 1);
+          selectedPtIdx = Math.min(selectedPtIdx, sh.pts.length - 1);
+        } else {
+          toast('Shape tertutup butuh minimal 3 titik.');
+          return;
+        }
+        rebuildMask();
+        snap();
+        renderShapeList();
+        updatePenBar();
+        draw();
+        drawOverlay();
+      }
+
+      $('penUndoPt').onclick = deleteActiveAnchor;
+
+      $('penNewBtn').onclick = function () {
+        activeShapeIdx = -1;
+        selectedPtIdx = -1;
+        renderShapeList();
+        updatePenBar();
+        drawOverlay();
+        toast('Klik di kanvas buat mulai shape Pen baru.');
+      };
+
+      function deleteActiveShape() {
+        if (activeShapeIdx < 0) return;
+        penShapes.splice(activeShapeIdx, 1);
+        activeShapeIdx = penShapes.length - 1;
+        selectedPtIdx = -1;
+        rebuildMask();
+        snap();
+        renderShapeList();
+        updatePenBar();
+        draw();
+        drawOverlay();
+        toast('Shape Pen dihapus.');
+      }
+
+      $('penDelShape').onclick = deleteActiveShape;
+
+      /* Visible Brush Cursor, Loupe & Dynamic Stage Cursor */
+      function setStageCursorClass(cls) {
+        stage.classList.remove('cur-crosshair', 'cur-none', 'cur-grab', 'cur-grabbing', 'cur-move', 'cur-direct');
+        if (cls) stage.classList.add(cls);
+      }
+
       function updateCursorVisuals(clientX, clientY, isTouch) {
-        if (!src || isTouch || spaceDown || panning) {
+        if (!src || isTouch) {
           brushCursor.hidden = true;
           colorLoupe.hidden = true;
-          cv.classList.remove('hide-cursor');
+          setStageCursorClass('');
           return;
         }
 
-        if (isBrushTool(tool) && pointerOnCv) {
-          var scale = getScale();
-          var pxSize = Math.max(4, +$('b').value * scale);
+        if (panning) {
+          brushCursor.hidden = true;
+          colorLoupe.hidden = true;
+          setStageCursorClass('cur-grabbing');
+          return;
+        }
+
+        if (spaceDown || tool === 'hand') {
+          brushCursor.hidden = true;
+          colorLoupe.hidden = true;
+          setStageCursorClass('cur-grab');
+          return;
+        }
+
+        if (isBrushTool(tool) && pointerInStage) {
+          var pxSize = Math.max(4, +$('b').value * view.scale);
           brushCursor.style.width = pxSize + 'px';
           brushCursor.style.height = pxSize + 'px';
           brushCursor.style.left = clientX + 'px';
           brushCursor.style.top = clientY + 'px';
           brushCursor.className = 'brush-cursor ' + (
             tool === 'brushP' ? 'mode-protect' :
-              tool === 'brushF' ? 'mode-force' : 'mode-erase'
+            tool === 'brushF' ? 'mode-force' : 'mode-erase'
           );
           brushCursor.hidden = false;
           colorLoupe.hidden = true;
-          cv.classList.add('hide-cursor');
-        } else if (tool === 'pick' && pointerOnCv) {
-          brushCursor.hidden = true;
-          cv.classList.remove('hide-cursor');
-          var rc = cv.getBoundingClientRect();
-          var ix = Math.round((clientX - rc.left) * cv.width / rc.width);
-          var iy = Math.round((clientY - rc.top) * cv.height / rc.height);
-          var avg = sampleAvgRgb(ix, iy);
-          if (avg) {
-            var hex = rgb2hex(avg[0], avg[1], avg[2]).toUpperCase();
-            $('loupeSw').style.background = hex;
-            $('loupeHex').textContent = hex;
-            colorLoupe.style.left = clientX + 'px';
-            colorLoupe.style.top = clientY + 'px';
-            colorLoupe.hidden = false;
-          }
-        } else {
-          brushCursor.hidden = true;
-          colorLoupe.hidden = true;
-          cv.classList.remove('hide-cursor');
+          setStageCursorClass('cur-none');
+          return;
         }
+
+        brushCursor.hidden = true;
+
+        if (tool === 'pick' && pointerInStage) {
+          setStageCursorClass('cur-crosshair');
+          var p = clientToImg(clientX, clientY);
+          var ix = Math.round(p[0]), iy = Math.round(p[1]);
+          if (ix >= 0 && iy >= 0 && ix < cv.width && iy < cv.height) {
+            var avg = sampleAvgRgb(ix, iy);
+            if (avg) {
+              var hex = rgb2hex(avg[0], avg[1], avg[2]).toUpperCase();
+              $('loupeSw').style.background = hex;
+              $('loupeHex').textContent = hex;
+              colorLoupe.style.left = clientX + 'px';
+              colorLoupe.style.top = clientY + 'px';
+              colorLoupe.hidden = false;
+              return;
+            }
+          }
+          colorLoupe.hidden = true;
+          return;
+        }
+
+        colorLoupe.hidden = true;
+
+        if (tool === 'select') {
+          if (hoverInfo && (hoverInfo.type === 'anchor' || hoverInfo.type === 'handle' || hoverInfo.type === 'body')) {
+            setStageCursorClass('cur-move');
+          } else {
+            setStageCursorClass('cur-direct');
+          }
+          return;
+        }
+
+        setStageCursorClass('cur-crosshair');
       }
 
       function showCenterBrushPreview() {
         if (!src || !isBrushTool(tool)) return;
         var rc = stage.getBoundingClientRect();
-        var cx = rc.left + rc.width / 2;
-        var cy = rc.top + rc.height / 2;
-        var pxSize = Math.max(4, +$('b').value * getScale());
+        var pxSize = Math.max(4, +$('b').value * view.scale);
         brushCursor.style.width = pxSize + 'px';
         brushCursor.style.height = pxSize + 'px';
-        brushCursor.style.left = cx + 'px';
-        brushCursor.style.top = cy + 'px';
+        brushCursor.style.left = (rc.left + rc.width / 2) + 'px';
+        brushCursor.style.top = (rc.top + rc.height / 2) + 'px';
         brushCursor.className = 'brush-cursor ' + (
           tool === 'brushP' ? 'mode-protect' :
-            tool === 'brushF' ? 'mode-force' : 'mode-erase'
+          tool === 'brushF' ? 'mode-force' : 'mode-erase'
         );
         brushCursor.hidden = false;
         clearTimeout(brushPreviewTimer);
         brushPreviewTimer = setTimeout(function () {
-          if (!pointerOnCv) brushCursor.hidden = true;
+          if (!pointerInStage) brushCursor.hidden = true;
         }, 650);
       }
 
@@ -1870,11 +2482,12 @@
           for (var y = y0; y <= y1; y++) {
             for (var x = x0; x <= x1; x++) {
               if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r) {
-                mask[y * W + x] = val;
+                rasterMask[y * W + x] = val;
               }
             }
           }
         }
+        rebuildMask();
       }
 
       function fill(p, val) {
@@ -1901,359 +2514,404 @@
         }
         for (var i = 0; i < W * Hh; i++) {
           if (!hit[i]) continue;
-          mask[i] = val;
+          rasterMask[i] = val;
           if (val === 1) {
             var xx = i % W;
-            if (xx > 0) mask[i - 1] = val;
-            if (xx < W - 1) mask[i + 1] = val;
-            if (i >= W) mask[i - W] = val;
-            if (i < W * (Hh - 1)) mask[i + W] = val;
+            if (xx > 0) rasterMask[i - 1] = val;
+            if (xx < W - 1) rasterMask[i + 1] = val;
+            if (i >= W) rasterMask[i - W] = val;
+            if (i < W * (Hh - 1)) rasterMask[i + W] = val;
           }
         }
+        rebuildMask();
       }
 
-      /* Pen Tool Overlay & Rasterization */
-      function syncOverlaySize() {
-        if (!src) return;
-        var rc = cv.getBoundingClientRect();
-        var dpr = window.devicePixelRatio || 1;
-        var w = Math.max(1, Math.round(rc.width * dpr));
-        var h = Math.max(1, Math.round(rc.height * dpr));
-        if (ovCv.width !== w || ovCv.height !== h) {
-          ovCv.width = w;
-          ovCv.height = h;
-        }
-        drawOverlay();
+      /* Stage Pointer Events (Pan, Zoom, Brush, Pen, Direct Select) */
+      var drawing = false, lastBrushPt = null, brushVal = 0;
+      var maskRebuildScheduled = false;
+      function scheduleLiveVectorRender() {
+        if (maskRebuildScheduled) return;
+        maskRebuildScheduled = true;
+        requestAnimationFrame(function () {
+          maskRebuildScheduled = false;
+          rebuildMask();
+          render(false);
+          drawOverlay();
+        });
       }
 
-      if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(function () { syncOverlaySize(); }).observe(cv);
-      }
-      window.addEventListener('resize', syncOverlaySize);
+      /* Prevent middle-click browser autoscroll on Windows */
+      stage.addEventListener('mousedown', function (e) {
+        if (e.button === 1) e.preventDefault();
+      });
+      stage.addEventListener('auxclick', function (e) {
+        if (e.button === 1) e.preventDefault();
+      });
 
-      function isHoverClose() {
-        if (penPts.length < 3 || !penHover) return false;
-        var scale = getScale();
-        var distPx = Math.hypot(penHover[0] - penPts[0].x, penHover[1] - penPts[0].y) * scale;
-        return distPx <= 13;
-      }
-
-      function updatePenUI() {
-        var bar = $('penBar');
-        var active = src && isPenTool(tool) && penPts.length > 0;
-        bar.hidden = !active;
-        if (!active) return;
-
-        var isProtect = tool === 'penP';
-        $('penDot').className = 'sw ' + (isProtect ? 'sw-blue' : 'sw-red');
-        $('penCountText').textContent = penPts.length + ' titik' + (penPts.length < 3 ? ' (min. 3)' : '');
-        $('penApply').disabled = penPts.length < 3;
-        $('penApplyErase').disabled = penPts.length < 3;
-        $('penUndoPt').disabled = penPts.length === 0;
-      }
-
-      function drawOverlay() {
-        var W = ovCv.width, Hh = ovCv.height;
-        ovCtx.clearRect(0, 0, W, Hh);
-        if (!src || !isPenTool(tool) || penPts.length === 0) return;
-
-        var dpr = window.devicePixelRatio || 1;
-        var sx = W / cv.width;
-        var sy = Hh / cv.height;
-        var isProtect = tool === 'penP';
-        var col = isProtect ? '#60a5fa' : '#f87171';
-        var fillCol = isProtect ? 'rgba(59, 130, 246, 0.24)' : 'rgba(239, 68, 68, 0.24)';
-        var hoverClose = isHoverClose();
-
-        ovCtx.save();
-
-        /* Translucent preview fill when >= 3 points */
-        if (penPts.length >= 3) {
-          ovCtx.beginPath();
-          ovCtx.moveTo(penPts[0].x * sx, penPts[0].y * sy);
-          for (var i = 1; i < penPts.length; i++) {
-            var a = penPts[i - 1], b = penPts[i];
-            ovCtx.bezierCurveTo(a.outX * sx, a.outY * sy, b.inX * sx, b.inY * sy, b.x * sx, b.y * sy);
+      /* Right-click on anchor in Pen or Direct Select = delete anchor */
+      stage.addEventListener('contextmenu', function (e) {
+        if (!src || !isVectorTool(tool)) return;
+        var p = clientToImg(e.clientX, e.clientY);
+        var hit = hitTestVector(p[0], p[1], true);
+        if (hit && hit.type === 'anchor') {
+          e.preventDefault();
+          var sh = penShapes[hit.shapeIdx];
+          if (sh.closed && sh.pts.length <= 3) {
+            toast('Shape tertutup minimal 3 titik — pakai Delete buat hapus shape.');
+            return;
           }
-          var lastP = penPts[penPts.length - 1], firstP = penPts[0];
-          ovCtx.bezierCurveTo(lastP.outX * sx, lastP.outY * sy, firstP.inX * sx, firstP.inY * sy, firstP.x * sx, firstP.y * sy);
-          ovCtx.closePath();
-          ovCtx.fillStyle = fillCol;
-          ovCtx.fill();
-        }
-
-        /* Committed path stroke */
-        if (penPts.length >= 2) {
-          ovCtx.beginPath();
-          ovCtx.moveTo(penPts[0].x * sx, penPts[0].y * sy);
-          for (var j = 1; j < penPts.length; j++) {
-            var p0 = penPts[j - 1], p1 = penPts[j];
-            ovCtx.bezierCurveTo(p0.outX * sx, p0.outY * sy, p1.inX * sx, p1.inY * sy, p1.x * sx, p1.y * sy);
+          sh.pts.splice(hit.ptIdx, 1);
+          activeShapeIdx = hit.shapeIdx;
+          selectedPtIdx = -1;
+          if (sh.pts.length === 0) {
+            penShapes.splice(hit.shapeIdx, 1);
+            activeShapeIdx = penShapes.length - 1;
           }
-          ovCtx.lineWidth = 3.2 * dpr;
-          ovCtx.strokeStyle = 'rgba(0,0,0,0.65)';
-          ovCtx.stroke();
-          ovCtx.lineWidth = 1.8 * dpr;
-          ovCtx.strokeStyle = col;
-          ovCtx.stroke();
-        }
-
-        /* Rubber-band preview line to cursor */
-        if (penHover && !penDragging) {
-          var lp = penPts[penPts.length - 1];
-          var tx = hoverClose ? penPts[0].x : penHover[0];
-          var ty = hoverClose ? penPts[0].y : penHover[1];
-          ovCtx.beginPath();
-          ovCtx.setLineDash([5 * dpr, 4 * dpr]);
-          ovCtx.moveTo(lp.x * sx, lp.y * sy);
-          if (hoverClose) {
-            ovCtx.bezierCurveTo(lp.outX * sx, lp.outY * sy, penPts[0].inX * sx, penPts[0].inY * sy, tx * sx, ty * sy);
-          } else {
-            ovCtx.bezierCurveTo(lp.outX * sx, lp.outY * sy, tx * sx, ty * sy, tx * sx, ty * sy);
-          }
-          ovCtx.lineWidth = 1.6 * dpr;
-          ovCtx.strokeStyle = '#ffffff';
-          ovCtx.stroke();
-          ovCtx.setLineDash([]);
-        }
-
-        /* Bézier control handles for points that have handles */
-        for (var k = 0; k < penPts.length; k++) {
-          var ptItem = penPts[k];
-          var hasOut = Math.hypot(ptItem.outX - ptItem.x, ptItem.outY - ptItem.y) > 0.5;
-          var hasIn = Math.hypot(ptItem.inX - ptItem.x, ptItem.inY - ptItem.y) > 0.5;
-          if (hasOut || hasIn) {
-            ovCtx.beginPath();
-            ovCtx.moveTo(ptItem.inX * sx, ptItem.inY * sy);
-            ovCtx.lineTo(ptItem.outX * sx, ptItem.outY * sy);
-            ovCtx.lineWidth = 1.2 * dpr;
-            ovCtx.strokeStyle = 'rgba(255,255,255,0.85)';
-            ovCtx.stroke();
-
-            [[ptItem.inX, ptItem.inY], [ptItem.outX, ptItem.outY]].forEach(function (hp) {
-              ovCtx.beginPath();
-              ovCtx.arc(hp[0] * sx, hp[1] * sy, 3.2 * dpr, 0, Math.PI * 2);
-              ovCtx.fillStyle = '#ffffff';
-              ovCtx.fill();
-              ovCtx.lineWidth = 1.2 * dpr;
-              ovCtx.strokeStyle = '#111';
-              ovCtx.stroke();
-            });
-          }
-        }
-
-        /* Anchor points */
-        for (var m = 0; m < penPts.length; m++) {
-          var ap = penPts[m];
-          var isFirst = m === 0;
-          var isLast = m === penPts.length - 1;
-          var rad = (isFirst && hoverClose ? 7 : isFirst || isLast ? 4.8 : 3.8) * dpr;
-
-          if (isFirst && hoverClose) {
-            ovCtx.beginPath();
-            ovCtx.arc(ap.x * sx, ap.y * sy, 10.5 * dpr, 0, Math.PI * 2);
-            ovCtx.fillStyle = 'rgba(255,255,255,0.28)';
-            ovCtx.fill();
-          }
-
-          ovCtx.beginPath();
-          ovCtx.arc(ap.x * sx, ap.y * sy, rad, 0, Math.PI * 2);
-          ovCtx.fillStyle = isFirst ? '#ffffff' : col;
-          ovCtx.fill();
-          ovCtx.lineWidth = 1.8 * dpr;
-          ovCtx.strokeStyle = isFirst ? col : '#111827';
-          ovCtx.stroke();
-        }
-
-        ovCtx.restore();
-      }
-
-      function applyPen(overrideVal) {
-        if (!src || penPts.length < 3) return;
-        var W = cv.width, Hh = cv.height;
-        offCv.width = W;
-        offCv.height = Hh;
-        offCtx.clearRect(0, 0, W, Hh);
-
-        offCtx.beginPath();
-        offCtx.moveTo(penPts[0].x, penPts[0].y);
-        for (var i = 1; i < penPts.length; i++) {
-          var a = penPts[i - 1], b = penPts[i];
-          offCtx.bezierCurveTo(a.outX, a.outY, b.inX, b.inY, b.x, b.y);
-        }
-        var lastP = penPts[penPts.length - 1], firstP = penPts[0];
-        offCtx.bezierCurveTo(lastP.outX, lastP.outY, firstP.inX, firstP.inY, firstP.x, firstP.y);
-        offCtx.closePath();
-        offCtx.fillStyle = '#ffffff';
-        offCtx.fill();
-
-        var data = offCtx.getImageData(0, 0, W, Hh).data;
-        var targetVal = typeof overrideVal === 'number' ? overrideVal : (tool === 'penP' ? 1 : 2);
-        var N = W * Hh;
-        for (var pi = 0; pi < N; pi++) {
-          if (data[pi * 4 + 3] >= 128) mask[pi] = targetVal;
-        }
-
-        penPts = [];
-        penDragging = false;
-        updatePenUI();
-        drawOverlay();
-        snap();
-        draw();
-        toast(targetVal === 1 ? 'Mask Lindungi dari Pen diterapkan!' : targetVal === 2 ? 'Mask Paksa dari Pen diterapkan!' : 'Area mask dihapus pakai Pen!');
-      }
-
-      function cancelPen() {
-        penPts = [];
-        penDragging = false;
-        updatePenUI();
-        drawOverlay();
-      }
-
-      function undoPenPoint() {
-        if (penPts.length > 0) {
-          penPts.pop();
-          updatePenUI();
+          rebuildMask();
+          snap();
+          renderShapeList();
+          updatePenBar();
+          draw();
           drawOverlay();
         }
-      }
+      });
 
-      $('penApply').onclick = function () { applyPen(); };
-      $('penApplyErase').onclick = function () { applyPen(0); };
-      $('penUndoPt').onclick = undoPenPoint;
-      $('penCancel').onclick = cancelPen;
-
-      /* Pointer Interactions on Canvas */
-      var drawing = false, last = null, brushVal = 0;
-
-      cv.addEventListener('pointerenter', function (e) {
-        pointerOnCv = true;
+      stage.addEventListener('pointerenter', function (e) {
+        pointerInStage = true;
         lastClient.x = e.clientX;
         lastClient.y = e.clientY;
         updateCursorVisuals(e.clientX, e.clientY, e.pointerType === 'touch');
       });
 
-      cv.addEventListener('pointerleave', function () {
-        pointerOnCv = false;
-        penHover = null;
+      stage.addEventListener('pointerleave', function () {
+        pointerInStage = false;
+        penHoverPt = null;
+        hoverInfo = null;
         brushCursor.hidden = true;
         colorLoupe.hidden = true;
-        cv.classList.remove('hide-cursor');
         drawOverlay();
       });
 
-      cv.addEventListener('pointerdown', function (e) {
+      stage.addEventListener('pointerdown', function (e) {
         if (!src) return;
+        if (e.target.closest('.drop')) return;
 
-        /* Space+Drag or Middle-click Panning */
-        if (spaceDown || e.button === 1) {
+        /* Panning: Middle Mouse (button 1), Space+Left Click, or Hand Tool */
+        if (e.button === 1 || (e.button === 0 && (spaceDown || tool === 'hand'))) {
           e.preventDefault();
           panning = true;
-          panStart = { x: e.clientX, y: e.clientY, sl: stage.scrollLeft, st: stage.scrollTop };
-          cv.setPointerCapture(e.pointerId);
-          cv.classList.add('panning-cursor');
-          stage.classList.add('panning');
+          panStart = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y };
+          stage.setPointerCapture(e.pointerId);
           updateCursorVisuals(e.clientX, e.clientY, false);
           return;
         }
 
         if (e.button !== 0) return;
-        var p = pt(e);
+        var p = clientToImg(e.clientX, e.clientY);
 
+        /* Eyedropper */
         if (tool === 'pick') {
+          var ix = Math.round(p[0]), iy = Math.round(p[1]);
+          if (ix < 0 || iy < 0 || ix >= cv.width || iy >= cv.height) return;
           if (samples.length >= MAX_SAMPLES) {
-            toast('Maksimal ' + MAX_SAMPLES + ' sampel warna. Hapus salah satu chip dulu ya!');
+            toast('Maksimal ' + MAX_SAMPLES + ' sampel warna — hapus salah satu chip dulu ya.');
             return;
           }
-          var avg = sampleAvgRgb(Math.round(p[0]), Math.round(p[1]));
+          var avg = sampleAvgRgb(ix, iy);
           if (!avg) return;
           samples.push(rgb2hsv(avg[0], avg[1], avg[2]));
           snap();
           renderChips();
           draw();
-        } else if (tool === 'fillP' || tool === 'fillF') {
+          return;
+        }
+
+        /* Bucket Fill */
+        if (tool === 'fillP' || tool === 'fillF') {
+          if (p[0] < 0 || p[1] < 0 || p[0] >= cv.width || p[1] >= cv.height) return;
           fill(p, tool === 'fillP' ? 1 : 2);
           snap();
           draw();
-        } else if (isPenTool(tool)) {
-          penHover = p;
-          /* Click on first point -> close & apply */
-          if (isHoverClose()) {
-            applyPen();
-            return;
-          }
-          /* Double-click detection -> close & apply without duplicate point */
-          var now = Date.now();
-          var clickDist = Math.hypot(p[0] - lastPenClick.x, p[1] - lastPenClick.y) * getScale();
-          if (penPts.length >= 3 && (now - lastPenClick.time) < 320 && clickDist < 10) {
-            applyPen();
-            lastPenClick.time = 0;
-            return;
-          }
-          lastPenClick = { time: now, x: p[0], y: p[1] };
+          return;
+        }
 
-          penPts.push({ x: p[0], y: p[1], inX: p[0], inY: p[1], outX: p[0], outY: p[1] });
-          penDragging = true;
-          cv.setPointerCapture(e.pointerId);
-          updatePenUI();
+        /* Direct Select (Cursor Putih) OR Ctrl+Click in Pen Tool */
+        if (tool === 'select' || (isPenTool(tool) && (e.ctrlKey || e.metaKey))) {
+          var hit = hitTestVector(p[0], p[1], true);
+          if (!hit) {
+            selectedPtIdx = -1;
+            updatePenBar();
+            drawOverlay();
+            return;
+          }
+
+          activeShapeIdx = hit.shapeIdx;
+          var shSel = penShapes[activeShapeIdx];
+
+          if (hit.type === 'handle') {
+            selectedPtIdx = hit.ptIdx;
+            dragOp = { kind: 'handle', shapeIdx: hit.shapeIdx, ptIdx: hit.ptIdx, handle: hit.handle, moved: false };
+            stage.setPointerCapture(e.pointerId);
+          } else if (hit.type === 'anchor') {
+            var now = Date.now();
+            if (lastAnchorClick.shapeIdx === hit.shapeIdx && lastAnchorClick.ptIdx === hit.ptIdx && (now - lastAnchorClick.time) < 320) {
+              /* Double-click anchor -> toggle Smooth <-> Corner */
+              toggleAnchorSmooth(shSel, hit.ptIdx);
+              rebuildMask();
+              snap();
+              draw();
+              drawOverlay();
+              lastAnchorClick.time = 0;
+              return;
+            }
+            lastAnchorClick = { time: now, shapeIdx: hit.shapeIdx, ptIdx: hit.ptIdx };
+            selectedPtIdx = hit.ptIdx;
+            var ap = shSel.pts[hit.ptIdx];
+            if (e.altKey) {
+              /* Alt+Drag on anchor = pull out fresh smooth Bézier handles (like Illustrator Convert Anchor tool) */
+              ap.smooth = true;
+              dragOp = { kind: 'penPlace', shapeIdx: hit.shapeIdx, ptIdx: hit.ptIdx, moved: false };
+            } else {
+              dragOp = {
+                kind: 'anchor',
+                shapeIdx: hit.shapeIdx,
+                ptIdx: hit.ptIdx,
+                startX: p[0], startY: p[1],
+                orig: { x: ap.x, y: ap.y, inX: ap.inX, inY: ap.inY, outX: ap.outX, outY: ap.outY },
+                moved: false
+              };
+            }
+            stage.setPointerCapture(e.pointerId);
+          } else if (hit.type === 'segment') {
+            /* Clicking segment selects shape; Alt+Click inserts point */
+            selectedPtIdx = -1;
+            if (e.altKey) {
+              var newIdx = insertAnchorOnSegment(shSel, hit.segIdx, hit.t);
+              selectedPtIdx = newIdx;
+              rebuildMask();
+              snap();
+              draw();
+            }
+          } else if (hit.type === 'body') {
+            selectedPtIdx = -1;
+            dragOp = {
+              kind: 'shape',
+              shapeIdx: hit.shapeIdx,
+              startX: p[0], startY: p[1],
+              origPts: shSel.pts.map(function (q) {
+                return { x: q.x, y: q.y, inX: q.inX, inY: q.inY, outX: q.outX, outY: q.outY };
+              }),
+              moved: false
+            };
+            stage.setPointerCapture(e.pointerId);
+          }
+
+          renderShapeList();
+          updatePenBar();
           drawOverlay();
-        } else {
+          return;
+        }
+
+        /* Pen Tool (Live Vector Creation & Editing) */
+        if (isPenTool(tool)) {
+          penHoverPt = p;
+          var pHit = hitTestVector(p[0], p[1], false);
+
+          /* 1. Click first point of open path -> close shape! */
+          if (pHit && pHit.type === 'close') {
+            closeActiveShape();
+            return;
+          }
+
+          /* 2. Check if currently drawing an open path */
+          var curSh = (activeShapeIdx >= 0 && penShapes[activeShapeIdx] && !penShapes[activeShapeIdx].closed)
+            ? penShapes[activeShapeIdx]
+            : null;
+
+          /* Insert anchor on existing segment ONLY when not mid-way through drawing an open path */
+          if (!curSh && pHit && pHit.type === 'segment') {
+            var segSh = penShapes[pHit.shapeIdx];
+            var insIdx = insertAnchorOnSegment(segSh, pHit.segIdx, pHit.t);
+            activeShapeIdx = pHit.shapeIdx;
+            selectedPtIdx = insIdx;
+            rebuildMask();
+            snap();
+            renderShapeList();
+            updatePenBar();
+            draw();
+            drawOverlay();
+            toast('Titik baru ditambahkan ke kurva.');
+            return;
+          }
+
+          /* 3. Create new open shape if none is open */
+          if (!curSh) {
+            curSh = { id: nextShapeId++, mode: tool === 'penP' ? 1 : 2, closed: false, pts: [] };
+            penShapes.push(curSh);
+            activeShapeIdx = penShapes.length - 1;
+          }
+
+          var newAnchor = { x: p[0], y: p[1], inX: p[0], inY: p[1], outX: p[0], outY: p[1], smooth: false };
+          curSh.pts.push(newAnchor);
+          selectedPtIdx = curSh.pts.length - 1;
+          dragOp = { kind: 'penPlace', shapeIdx: activeShapeIdx, ptIdx: selectedPtIdx, moved: false };
+          stage.setPointerCapture(e.pointerId);
+          renderShapeList();
+          updatePenBar();
+          drawOverlay();
+          return;
+        }
+
+        /* Brush / Eraser */
+        if (isBrushTool(tool)) {
           brushVal = tool === 'brushP' ? 1 : tool === 'brushF' ? 2 : 0;
           drawing = true;
-          last = p;
-          cv.setPointerCapture(e.pointerId);
+          lastBrushPt = p;
+          stage.setPointerCapture(e.pointerId);
           stamp(p, p, brushVal);
           draw();
         }
       });
 
-      cv.addEventListener('pointermove', function (e) {
+      stage.addEventListener('pointermove', function (e) {
         lastClient.x = e.clientX;
         lastClient.y = e.clientY;
 
         if (panning && panStart) {
-          stage.scrollLeft = panStart.sl - (e.clientX - panStart.x);
-          stage.scrollTop = panStart.st - (e.clientY - panStart.y);
+          view.x = panStart.vx + (e.clientX - panStart.x);
+          view.y = panStart.vy + (e.clientY - panStart.y);
+          applyTransform();
           return;
+        }
+
+        if (!src) return;
+        var p = clientToImg(e.clientX, e.clientY);
+
+        /* Active Vector Dragging */
+        if (dragOp) {
+          var sh = penShapes[dragOp.shapeIdx];
+          if (!sh) return;
+
+          if (dragOp.kind === 'penPlace') {
+            var cur = sh.pts[dragOp.ptIdx];
+            var dx = p[0] - cur.x, dy = p[1] - cur.y;
+            if (Math.hypot(dx, dy) * view.scale > 3.5) {
+              dragOp.moved = true;
+              cur.outX = cur.x + dx;
+              cur.outY = cur.y + dy;
+              if (!e.altKey || tool === 'select') {
+                cur.inX = cur.x - dx;
+                cur.inY = cur.y - dy;
+                cur.smooth = true;
+              } else {
+                cur.smooth = false;
+              }
+            }
+            if (sh.closed) scheduleLiveVectorRender();
+            else drawOverlay();
+            return;
+          }
+
+          if (dragOp.kind === 'anchor') {
+            var adx = p[0] - dragOp.startX, ady = p[1] - dragOp.startY;
+            var ptObj = sh.pts[dragOp.ptIdx];
+            ptObj.x = dragOp.orig.x + adx;
+            ptObj.y = dragOp.orig.y + ady;
+            ptObj.inX = dragOp.orig.inX + adx;
+            ptObj.inY = dragOp.orig.inY + ady;
+            ptObj.outX = dragOp.orig.outX + adx;
+            ptObj.outY = dragOp.orig.outY + ady;
+            dragOp.moved = true;
+            if (sh.closed) scheduleLiveVectorRender();
+            else drawOverlay();
+            return;
+          }
+
+          if (dragOp.kind === 'handle') {
+            var hp = sh.pts[dragOp.ptIdx];
+            var isOut = dragOp.handle === 'out';
+            if (isOut) {
+              hp.outX = p[0]; hp.outY = p[1];
+            } else {
+              hp.inX = p[0]; hp.inY = p[1];
+            }
+
+            if (e.altKey) {
+              hp.smooth = false;
+            } else if (hp.smooth) {
+              var hx = (isOut ? hp.outX : hp.inX) - hp.x;
+              var hy = (isOut ? hp.outY : hp.inY) - hp.y;
+              var hLen = Math.hypot(hx, hy);
+              if (hLen > 0.5) {
+                var oppLen = isOut
+                  ? Math.hypot(hp.inX - hp.x, hp.inY - hp.y)
+                  : Math.hypot(hp.outX - hp.x, hp.outY - hp.y);
+                if (oppLen < 0.5) oppLen = hLen;
+                if (isOut) {
+                  hp.inX = hp.x - (hx / hLen) * oppLen;
+                  hp.inY = hp.y - (hy / hLen) * oppLen;
+                } else {
+                  hp.outX = hp.x - (hx / hLen) * oppLen;
+                  hp.outY = hp.y - (hy / hLen) * oppLen;
+                }
+              }
+            }
+            dragOp.moved = true;
+            if (sh.closed) scheduleLiveVectorRender();
+            else drawOverlay();
+            return;
+          }
+
+          if (dragOp.kind === 'shape') {
+            var sdx = p[0] - dragOp.startX, sdy = p[1] - dragOp.startY;
+            for (var i = 0; i < sh.pts.length; i++) {
+              var oq = dragOp.origPts[i], tq = sh.pts[i];
+              tq.x = oq.x + sdx; tq.y = oq.y + sdy;
+              tq.inX = oq.inX + sdx; tq.inY = oq.inY + sdy;
+              tq.outX = oq.outX + sdx; tq.outY = oq.outY + sdy;
+            }
+            dragOp.moved = true;
+            if (sh.closed) scheduleLiveVectorRender();
+            else drawOverlay();
+            return;
+          }
+        }
+
+        /* Hover Hit-testing for Vector Tools */
+        if (isVectorTool(tool)) {
+          penHoverPt = p;
+          var forSel = tool === 'select' || e.ctrlKey || e.metaKey;
+          hoverInfo = hitTestVector(p[0], p[1], forSel);
+          drawOverlay();
+        } else {
+          hoverInfo = null;
         }
 
         updateCursorVisuals(e.clientX, e.clientY, e.pointerType === 'touch');
 
-        if (!src) return;
-        var p = pt(e);
-
-        if (isPenTool(tool)) {
-          penHover = p;
-          if (penDragging && penPts.length > 0) {
-            var cur = penPts[penPts.length - 1];
-            var dx = p[0] - cur.x, dy = p[1] - cur.y;
-            if (Math.hypot(dx, dy) * getScale() > 3.5) {
-              cur.outX = cur.x + dx;
-              cur.outY = cur.y + dy;
-              cur.inX = cur.x - dx;
-              cur.inY = cur.y - dy;
-            }
-          }
-          drawOverlay();
-          return;
-        }
-
+        /* Brush Dragging */
         if (drawing) {
-          stamp(last, p, brushVal);
-          last = p;
+          stamp(lastBrushPt, p, brushVal);
+          lastBrushPt = p;
           draw();
         }
       });
 
-      function endPointer() {
+      function endPointer(e) {
         if (panning) {
           panning = false;
           panStart = null;
-          cv.classList.remove('panning-cursor');
-          stage.classList.remove('panning');
+          updateCursorVisuals(lastClient.x, lastClient.y, false);
         }
-        if (penDragging) {
-          penDragging = false;
+        if (dragOp) {
+          var kind = dragOp.kind;
+          var moved = dragOp.moved;
+          dragOp = null;
+          if (kind === 'penPlace' || moved) {
+            rebuildMask();
+            snap();
+            draw();
+          }
           drawOverlay();
         }
         if (drawing) {
@@ -2262,15 +2920,25 @@
         }
       }
 
-      cv.addEventListener('pointerup', endPointer);
-      cv.addEventListener('pointercancel', endPointer);
+      stage.addEventListener('pointerup', endPointer);
+      stage.addEventListener('pointercancel', endPointer);
 
-      /* Tool Selection */
+      /* Scroll Wheel = Smooth Zoom toward Cursor */
+      stage.addEventListener('wheel', function (e) {
+        if (!src) return;
+        e.preventDefault();
+        var factor = e.deltaY < 0 ? 1.15 : (1 / 1.15);
+        zoomAt(view.scale * factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      $('zIn').onclick = function () { zoomCenter(1.25); };
+      $('zOut').onclick = function () { zoomCenter(1 / 1.25); };
+      $('zFit').onclick = fitView;
+      $('zv').onclick = fitView;
+
+      /* Tool Selection (NEVER discards open Pen path!) */
       function setTool(nextTool) {
-        var wasPen = isPenTool(tool);
-        var willPen = isPenTool(nextTool);
         tool = nextTool;
-
         Array.prototype.forEach.call($('tools').children, function (btn) {
           var t = btn.getAttribute('data-t');
           var active = t === tool;
@@ -2279,55 +2947,24 @@
           btn.classList.toggle('on-red', active && (t === 'brushF' || t === 'fillF' || t === 'penF'));
         });
 
-        $('toolTipText').textContent = TOOL_TIPS[tool] || '';
-
-        if (wasPen && !willPen && penPts.length > 0) {
-          cancelPen();
-        } else {
-          updatePenUI();
-          drawOverlay();
+        /* If switching between Pen Protect / Pen Force while an open path is active, keep it! */
+        if (isPenTool(tool) && activeShapeIdx >= 0 && penShapes[activeShapeIdx] && !penShapes[activeShapeIdx].closed) {
+          penShapes[activeShapeIdx].mode = tool === 'penP' ? 1 : 2;
         }
 
+        $('toolTipText').textContent = TOOL_TIPS[tool] || '';
+        updatePenBar();
+        renderShapeList();
+        drawOverlay();
         updateCursorVisuals(lastClient.x, lastClient.y, false);
       }
 
       $('tools').addEventListener('click', function (e) {
         var b = e.target.closest('button');
         if (!b) return;
+        b.blur(); // prevent Space key from accidentally clicking focused tool button
         setTool(b.getAttribute('data-t'));
       });
-
-      /* Zoom Controls */
-      function applyZoom() {
-        var z = +$('z').value;
-        $('zv').textContent = z + '%';
-        updateBtns();
-        if (!src) return;
-        if (z === 100) {
-          cv.style.width = '';
-          cv.style.maxWidth = '100%';
-        } else {
-          var base = Math.min(cv.width, stage.clientWidth - 44);
-          cv.style.maxWidth = 'none';
-          cv.style.width = (base * z / 100) + 'px';
-        }
-        requestAnimationFrame(syncOverlaySize);
-        if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
-      }
-
-      $('z').addEventListener('input', applyZoom);
-      $('zIn').onclick = function () { $('z').value = Math.min(400, +$('z').value + 25); applyZoom(); };
-      $('zOut').onclick = function () { $('z').value = Math.max(100, +$('z').value - 25); applyZoom(); };
-      $('zv').onclick = function () { $('z').value = 100; applyZoom(); };
-
-      /* Ctrl + Wheel Zoom on Stage */
-      stage.addEventListener('wheel', function (e) {
-        if (!src || !(e.ctrlKey || e.metaKey)) return;
-        e.preventDefault();
-        var step = e.deltaY < 0 ? 25 : -25;
-        $('z').value = Math.max(100, Math.min(400, +$('z').value + step));
-        applyZoom();
-      }, { passive: false });
 
       /* Sliders */
       var sliderMeta = [
@@ -2346,7 +2983,7 @@
           lab.textContent = a[1] + el.value + a[2];
           if (a[0] === 'b') {
             showCenterBrushPreview();
-            if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
+            if (pointerInStage) updateCursorVisuals(lastClient.x, lastClient.y, false);
           } else if (a[0] !== 't') {
             if (a[0] === 'd' || a[0] === 'ds') syncPresetHighlight();
             draw();
@@ -2366,6 +3003,7 @@
       $('presets').addEventListener('click', function (e) {
         var btn = e.target.closest('button');
         if (!btn) return;
+        btn.blur();
         $('d').value = btn.getAttribute('data-d');
         $('ds').value = btn.getAttribute('data-ds');
         $('dv').textContent = $('d').value + '%';
@@ -2382,7 +3020,7 @@
         btn.innerHTML = '<svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Mask: ' + (showMask ? 'On' : 'Off');
         draw();
       }
-      $('ovBtn').onclick = toggleMaskOverlay;
+      $('ovBtn').onclick = function () { $('ovBtn').blur(); toggleMaskOverlay(); };
 
       /* File Upload, Drag-and-Drop, & Clipboard Paste */
       $('pick').onclick = function () { $('file').click(); };
@@ -2413,7 +3051,7 @@
             var f = items[i].getAsFile();
             if (f) {
               load(f);
-              toast('Gambar berhasil di-paste dari clipboard!');
+              toast('Gambar ditempel dari clipboard!');
               break;
             }
           }
@@ -2421,36 +3059,49 @@
       });
 
       /* Undo / Redo / Clear Mask / Reset */
-      $('undo').onclick = undo;
-      $('redo').onclick = redo;
+      $('undo').onclick = function () { $('undo').blur(); undo(); };
+      $('redo').onclick = function () { $('redo').blur(); redo(); };
       $('clrMask').onclick = function () {
         if (!src) return;
-        mask = new Uint8Array(mask.length);
-        cancelPen();
+        rasterMask = new Uint8Array(rasterMask.length);
+        penShapes = [];
+        activeShapeIdx = -1;
+        selectedPtIdx = -1;
+        rebuildMask();
         snap();
+        renderShapeList();
+        updatePenBar();
         draw();
-        toast('Semua mask manual sudah dibersihkan.');
+        drawOverlay();
+        toast('Semua mask (Brush & Pen) dibersihkan.');
       };
       $('rst').onclick = function () {
         if (!src) return;
         samples = [];
-        mask = new Uint8Array(mask.length);
-        cancelPen();
+        rasterMask = new Uint8Array(rasterMask.length);
+        penShapes = [];
+        activeShapeIdx = -1;
+        selectedPtIdx = -1;
+        rebuildMask();
         snap();
         renderChips();
+        renderShapeList();
+        updatePenBar();
         draw();
+        drawOverlay();
         toast('Reset total berhasil. Bisa Ctrl+Z kalau kepencet.');
       };
 
       /* Compare Hold */
       var cmp = $('cmp');
-      cmp.addEventListener('pointerdown', function () { showOrig = true; cmp.classList.add('on'); draw(); });
+      cmp.addEventListener('pointerdown', function () { showOrig = true; cmp.classList.add('on'); draw(); drawOverlay(); });
       ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
         cmp.addEventListener(ev, function () {
           if (!showOrig) return;
           showOrig = false;
           cmp.classList.remove('on');
           draw();
+          drawOverlay();
         });
       });
 
@@ -2467,7 +3118,7 @@
           a.click();
           setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
           draw();
-          toast('PNG berhasil disimpan!');
+          toast('PNG berhasil di-export!');
         }, 'image/png');
       };
 
@@ -2481,15 +3132,15 @@
             navigator.clipboard.write([new ClipboardItem({ 'image/png': bl })]).then(function () {
               toast('PNG disalin! Langsung Ctrl+V aja di Discord.');
             }).catch(function () {
-              toast('Gagal salin ke clipboard di browser ini — pakai Simpan PNG ya.');
+              toast('Gagal salin ke clipboard — pakai Export PNG ya.');
             });
           } else {
-            toast('Browser belum dukung salin gambar — pakai Simpan PNG ya.');
+            toast('Browser belum dukung salin gambar — pakai Export PNG ya.');
           }
         }, 'image/png');
       };
 
-      /* Shortcut Help Modal */
+      /* Shortcut Modal */
       $('helpBtn').onclick = function () { $('shortcutModal').hidden = false; };
       $('closeHelp').onclick = function () { $('shortcutModal').hidden = true; };
       $('shortcutModal').addEventListener('click', function (e) {
@@ -2510,65 +3161,93 @@
           return;
         }
 
+        if (e.code === 'Space') {
+          e.preventDefault(); // always prevent page scroll or focused-button click
+          if (!spaceDown) {
+            spaceDown = true;
+            updateCursorVisuals(lastClient.x, lastClient.y, false);
+          }
+          return;
+        }
+
         if (k === 'escape') {
           if (!$('shortcutModal').hidden) { $('shortcutModal').hidden = true; return; }
-          if (penPts.length > 0) { cancelPen(); toast('Path Pen dibatalkan.'); }
+          if (activeShapeIdx >= 0 && penShapes[activeShapeIdx] && !penShapes[activeShapeIdx].closed) {
+            deleteActiveShape();
+          } else {
+            selectedPtIdx = -1;
+            updatePenBar();
+            drawOverlay();
+          }
           return;
         }
 
-        if (isPenTool(tool) && penPts.length > 0) {
-          if (k === 'enter') { e.preventDefault(); applyPen(); return; }
-          if (k === 'backspace' || k === 'delete') { e.preventDefault(); undoPenPoint(); return; }
-        }
-
-        if (e.code === 'Space' && !spaceDown) {
-          e.preventDefault();
-          spaceDown = true;
-          cv.classList.add('pan-cursor');
-          stage.classList.add('pan-ready');
-          updateCursorVisuals(lastClient.x, lastClient.y, false);
-          return;
+        if (isVectorTool(tool) && activeShapeIdx >= 0 && penShapes[activeShapeIdx]) {
+          var actSh = penShapes[activeShapeIdx];
+          if (k === 'enter' && !actSh.closed && actSh.pts.length >= 3) {
+            e.preventDefault();
+            closeActiveShape();
+            return;
+          }
+          if (k === 'backspace' || k === 'delete') {
+            e.preventDefault();
+            if (!actSh.closed || selectedPtIdx >= 0) deleteActiveAnchor();
+            else deleteActiveShape();
+            return;
+          }
         }
 
         if (e.key === '\\' && src && !showOrig) {
           showOrig = true;
           cmp.classList.add('on');
           draw();
+          drawOverlay();
           return;
         }
 
-        if (k === 'i') setTool('pick');
-        else if (k === 'e') setTool('erase');
+        if (k === '0' && src) fitView();
+        else if (k === 'i') setTool('pick');
+        else if (k === 'a') setTool('select');
+        else if (k === 'p') setTool(tool === 'penP' ? 'penF' : 'penP');
         else if (k === 'b') setTool(tool === 'brushP' ? 'brushF' : 'brushP');
         else if (k === 'f') setTool('brushF');
         else if (k === 'g') setTool(tool === 'fillP' ? 'fillF' : 'fillP');
-        else if (k === 'p') setTool(tool === 'penP' ? 'penF' : 'penP');
+        else if (k === 'e') setTool('erase');
+        else if (k === 'h') setTool('hand');
         else if (k === 'm') toggleMaskOverlay();
         else if (e.key === '[') {
           $('b').value = Math.max(2, +$('b').value - 4);
           $('bv').textContent = $('b').value + 'px';
-          if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
+          if (pointerInStage) updateCursorVisuals(lastClient.x, lastClient.y, false);
           else showCenterBrushPreview();
         } else if (e.key === ']') {
-          $('b').value = Math.min(120, +$('b').value + 4);
+          $('b').value = Math.min(140, +$('b').value + 4);
           $('bv').textContent = $('b').value + 'px';
-          if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
+          if (pointerInStage) updateCursorVisuals(lastClient.x, lastClient.y, false);
           else showCenterBrushPreview();
         }
       });
 
       document.addEventListener('keyup', function (e) {
         if (e.code === 'Space') {
+          e.preventDefault();
           spaceDown = false;
-          cv.classList.remove('pan-cursor');
-          stage.classList.remove('pan-ready');
           updateCursorVisuals(lastClient.x, lastClient.y, false);
         }
         if (e.key === '\\' && showOrig) {
           showOrig = false;
           cmp.classList.remove('on');
           draw();
+          drawOverlay();
         }
+      });
+
+      /* Ensure blur on Space for all buttons */
+      window.addEventListener('blur', function () {
+        spaceDown = false;
+        panning = false;
+        showOrig = false;
+        cmp.classList.remove('on');
       });
 
       renderChips();
