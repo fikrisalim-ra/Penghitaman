@@ -1,221 +1,783 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Skin Shifter</title>
+  <title>Penghitaman</title>
+  <link rel="icon" type="image/jpeg" href="penghitaman_favicon.jpg">
+  <link rel="apple-touch-icon" href="penghitaman_favicon.jpg">
   <style>
     :root {
       box-sizing: border-box;
-      padding-top: env(safe-area-inset-top, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-      --bg: #f6f5f2;
-      --fg: #1d1d1b;
-      --mut: #6a6a64;
-      --card: #fff;
-      --bd: #d9d7cf;
+      --bg: #0f1117;
+      --bg-soft: #161923;
+      --card: #1b1f2c;
+      --card-2: #232838;
+      --stage-bg: #0b0d12;
+      --fg: #eef1f8;
+      --mut: #949eb3;
+      --bd: #2b3245;
+      --bd-strong: #3c4660;
+      --ac: #5b8cff;
+      --ac-hover: #4778f5;
+      --ac-soft: rgba(91, 140, 255, .15);
+      --acfg: #ffffff;
+      --blue: #3b82f6;
+      --red: #ef4444;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      --chk-a: #1c202c;
+      --chk-b: #252b3b;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f3f4f8;
+      --bg-soft: #e9ecf3;
+      --card: #ffffff;
+      --card-2: #f6f7fb;
+      --stage-bg: #e4e7f0;
+      --fg: #181c27;
+      --mut: #5d667b;
+      --bd: #d8dde8;
+      --bd-strong: #bcc4d6;
       --ac: #2f5bd8;
-      --acfg: #fff;
-      color-scheme: light
-    }
-
-    @media (prefers-color-scheme:dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #151516;
-        --fg: #ececea;
-        --mut: #9a9a94;
-        --card: #202022;
-        --bd: #38383b;
-        --ac: #7c9cff;
-        --acfg: #10131c;
-        color-scheme: dark
-      }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #151516;
-      --fg: #ececea;
-      --mut: #9a9a94;
-      --card: #202022;
-      --bd: #38383b;
-      --ac: #7c9cff;
-      --acfg: #10131c;
-      color-scheme: dark
-    }
-
-    html {
-      scroll-padding-top: env(safe-area-inset-top, 0px)
+      --ac-hover: #2449b8;
+      --ac-soft: rgba(47, 91, 216, .11);
+      --acfg: #ffffff;
+      --shadow: 0 8px 24px rgba(24, 28, 39, .08);
+      --chk-a: #e8ebf2;
+      --chk-b: #ffffff;
+      color-scheme: light;
     }
 
     * {
-      box-sizing: border-box
+      box-sizing: border-box;
     }
 
+    html,
     body {
       margin: 0;
+      padding: 0;
+      min-height: 100%;
       background: var(--bg);
       color: var(--fg);
-      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif
+      font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    main {
-      max-width: 1180px;
+    svg.ic {
+      width: 16px;
+      height: 16px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    svg.ic-sm {
+      width: 14px;
+      height: 14px;
+    }
+
+    svg.ic-lg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--card) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--bd);
+      padding: 10px 18px;
+    }
+
+    .topbar-in {
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 16px 40px
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      margin: 0 0 4px;
-      letter-spacing: -.01em
-    }
-
-    p.sub {
-      margin: 0 0 18px;
-      color: var(--mut);
-      max-width: 62ch
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
-      gap: 16px
-    }
-
-    @media (max-width:860px) {
-      .grid {
-        grid-template-columns: minmax(0, 1fr)
-      }
-    }
-
-    .stage {
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-radius: 10px;
-      min-height: 280px;
-      max-height: 80vh;
       display: flex;
-      padding: 10px;
-      overflow: auto
-    }
-
-    canvas {
-      max-width: 100%;
-      height: auto;
-      cursor: crosshair;
-      display: none;
-      margin: auto;
-      touch-action: none;
-      flex: none
-    }
-
-    .drop {
-      text-align: center;
-      color: var(--mut);
-      padding: 40px 16px;
-      margin: auto
-    }
-
-    .drop b {
-      color: var(--fg)
-    }
-
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--bd);
-      border-radius: 10px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      align-self: start
+      flex-wrap: wrap;
     }
 
-    hr {
-      border: 0;
-      border-top: 1px solid var(--bd);
-      margin: 0
-    }
-
-    label {
-      display: block;
-      font-size: .875rem
-    }
-
-    label span {
-      float: right;
-      color: var(--mut);
-      font-variant-numeric: tabular-nums
-    }
-
-    input[type=range] {
-      width: 100%;
-      accent-color: var(--ac)
-    }
-
-    .row {
+    .brand {
       display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1.5px solid var(--bd-strong);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+      flex: none;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      flex-wrap: wrap
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -.015em;
+      margin: 0;
+      line-height: 1.2;
     }
 
-    .tools {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px
+    .badge {
+      font-size: .68rem;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--ac-soft);
+      color: var(--ac);
+      border: 1px solid color-mix(in srgb, var(--ac) 30%, transparent);
+      letter-spacing: .01em;
     }
 
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: .78rem;
+      color: var(--mut);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
     button {
       font: inherit;
-      font-size: .875rem;
-      padding: 7px 10px;
-      border-radius: 8px;
+      font-size: .82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 9px;
       border: 1px solid var(--bd);
-      background: var(--bg);
+      background: var(--card-2);
       color: var(--fg);
       cursor: pointer;
-      text-align: left
+      transition: background .14s ease, border-color .14s ease, transform .08s ease, box-shadow .14s ease;
+      user-select: none;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--bd-strong);
+      background: color-mix(in srgb, var(--card-2) 78%, var(--fg) 6%);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(1px);
     }
 
     button.pri {
       background: var(--ac);
       color: var(--acfg);
-      border-color: var(--ac)
+      border-color: var(--ac);
+      font-weight: 600;
+    }
+
+    button.pri:hover:not(:disabled) {
+      background: var(--ac-hover);
+      border-color: var(--ac-hover);
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    button.ghost:hover:not(:disabled) {
+      background: var(--card-2);
+      border-color: var(--bd);
+    }
+
+    button.icon-btn {
+      padding: 7px;
+      width: 34px;
+      height: 34px;
+    }
+
+    button.sm {
+      padding: 5px 9px;
+      font-size: .76rem;
+      border-radius: 7px;
     }
 
     button.on {
       border-color: var(--ac);
-      box-shadow: inset 0 0 0 1px var(--ac);
-      font-weight: 600
+      background: var(--ac-soft);
+      color: var(--fg);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 65%, transparent);
+      font-weight: 600;
+    }
+
+    button.on-blue {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, .16);
+      box-shadow: inset 0 0 0 1px rgba(59, 130, 246, .6);
+    }
+
+    button.on-red {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, .16);
+      box-shadow: inset 0 0 0 1px rgba(239, 68, 68, .6);
+    }
+
+    button.danger:hover:not(:disabled) {
+      border-color: color-mix(in srgb, var(--red) 60%, var(--bd));
+      color: var(--red);
     }
 
     button:disabled {
-      opacity: .45;
-      cursor: not-allowed
+      opacity: .42;
+      cursor: not-allowed;
     }
 
     button:focus-visible,
-    input:focus-visible {
+    input:focus-visible,
+    summary:focus-visible {
       outline: 2px solid var(--ac);
-      outline-offset: 2px
+      outline-offset: 2px;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 14px 18px 28px;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 348px;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    /* Stage Area */
+    .stage-col {
+      display: flex;
+      flex-direction: column;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .stage-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--bg-soft);
+      border-bottom: 1px solid var(--bd);
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hud-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--bd);
+      margin: 0 2px;
+    }
+
+    .zoom-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .zoom-pill button {
+      border: 0;
+      background: transparent;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: .76rem;
+    }
+
+    .zoom-pill button:hover:not(:disabled) {
+      background: var(--card-2);
+    }
+
+    .zoom-val {
+      min-width: 44px;
+      text-align: center;
+      font-size: .76rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      cursor: pointer;
+    }
+
+    .dim-tag {
+      font-size: .74rem;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--bd);
+    }
+
+    .stage {
+      position: relative;
+      background-color: var(--stage-bg);
+      background-image: radial-gradient(color-mix(in srgb, var(--bd-strong) 45%, transparent) 1px, transparent 1px);
+      background-size: 18px 18px;
+      min-height: 520px;
+      height: calc(100vh - 196px);
+      max-height: 780px;
+      display: flex;
+      padding: 20px;
+      overflow: auto;
+      transition: outline-color .15s ease;
+    }
+
+    .stage.dragover {
+      outline: 2px dashed var(--ac);
+      outline-offset: -8px;
+      background-color: color-mix(in srgb, var(--ac) 8%, var(--stage-bg));
+    }
+
+    .stage.panning,
+    .stage.pan-ready {
+      cursor: grab;
+    }
+
+    .stage.panning {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 960px) {
+      .stage {
+        min-height: 360px;
+        height: 56vh;
+      }
+    }
+
+    .drop {
+      margin: auto;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      padding: 34px 24px;
+      border-radius: 16px;
+      border: 1.5px dashed var(--bd-strong);
+      background: color-mix(in srgb, var(--card) 82%, transparent);
+      cursor: pointer;
+      transition: border-color .15s ease, transform .15s ease, background .15s ease;
+    }
+
+    .drop:hover {
+      border-color: var(--ac);
+      background: color-mix(in srgb, var(--card) 94%, var(--ac) 6%);
+      transform: translateY(-1px);
+    }
+
+    .drop-ic {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: var(--ac-soft);
+      color: var(--ac);
+      display: grid;
+      place-items: center;
+      border: 1px solid color-mix(in srgb, var(--ac) 28%, transparent);
+    }
+
+    .drop h2 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      color: var(--fg);
+    }
+
+    .drop p {
+      margin: 0 0 16px;
+      color: var(--mut);
+      font-size: .84rem;
+    }
+
+    .drop-steps {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .drop-steps span {
+      font-size: .72rem;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--bd);
+      color: var(--mut);
+    }
+
+    .canvas-box {
+      position: relative;
+      margin: auto;
+      flex: none;
+      line-height: 0;
+      display: none;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, .45), 0 0 0 1px var(--bd);
+      background-image:
+        linear-gradient(45deg, var(--chk-a) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--chk-a) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--chk-a) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--chk-a) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: var(--chk-b);
+    }
+
+    #cv {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    #cv.hide-cursor {
+      cursor: none !important;
+    }
+
+    #cv.pan-cursor {
+      cursor: grab !important;
+    }
+
+    #cv.panning-cursor {
+      cursor: grabbing !important;
+    }
+
+    #ovCv {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Floating Pen Action Bar */
+    .pen-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 46px;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--card) 94%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--bd-strong);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .42);
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: calc(100% - 24px);
+    }
+
+    .pen-bar[hidden] {
+      display: none;
+    }
+
+    .pen-count {
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--mut);
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stage-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 12px;
+      background: var(--bg-soft);
+      border-top: 1px solid var(--bd);
+      font-size: .75rem;
+      color: var(--mut);
+      flex-wrap: wrap;
+    }
+
+    .stage-foot-tip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    kbd {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .7rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--card);
+      border: 1px solid var(--bd-strong);
+      color: var(--fg);
+      box-shadow: inset 0 -1px 0 var(--bd);
+    }
+
+    /* Visible Brush Cursor & Eyedropper Loupe */
+    .brush-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 60;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 1.5px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(0, 0, 0, .45);
+      transition: width .04s linear, height .04s linear;
+    }
+
+    .brush-cursor::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: currentColor;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .75);
+    }
+
+    .brush-cursor.mode-protect {
+      border-color: #60a5fa;
+      background: rgba(59, 130, 246, .16);
+      color: #60a5fa;
+    }
+
+    .brush-cursor.mode-force {
+      border-color: #f87171;
+      background: rgba(239, 68, 68, .16);
+      color: #f87171;
+    }
+
+    .brush-cursor.mode-erase {
+      border-color: #ffffff;
+      border-style: dashed;
+      background: rgba(255, 255, 255, .08);
+      color: #ffffff;
+    }
+
+    .brush-cursor[hidden],
+    .color-loupe[hidden] {
+      display: none;
+    }
+
+    .color-loupe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px 5px 6px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--card) 95%, transparent);
+      border: 1px solid var(--bd-strong);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .38);
+      font-size: .72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 600;
+      color: var(--fg);
+      transform: translate(16px, -28px);
+    }
+
+    .color-loupe i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .4);
+      display: block;
+    }
+
+    /* Inspector Sidebar */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--bd);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .sec {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sec-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--mut);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--bd);
+      margin: 0;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      justify-content: flex-start;
+      padding: 8px 9px;
+      font-size: .79rem;
+      position: relative;
+      text-align: left;
+    }
+
+    .tool-btn .k {
+      margin-left: auto;
+      font-size: .66rem;
+      color: var(--mut);
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      opacity: .85;
     }
 
     .sw {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: baseline
+      flex: none;
     }
 
+    .sw-blue {
+      background: var(--blue);
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, .25);
+    }
+
+    .sw-red {
+      background: var(--red);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, .25);
+    }
+
+    /* Sliders */
+    .ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .ctrl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .8rem;
+    }
+
+    .ctrl-top span {
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+      font-size: .76rem;
+      font-weight: 600;
+    }
+
+    input[type=range] {
+      width: 100%;
+      margin: 0;
+      height: 6px;
+      accent-color: var(--ac);
+      cursor: pointer;
+    }
+
+    /* Color Sample Chips */
     .chips {
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
-      min-height: 28px;
-      align-items: center
+      min-height: 30px;
+      align-items: center;
     }
 
     .chip {
@@ -223,296 +785,1794 @@
       align-items: center;
       gap: 6px;
       border-radius: 999px;
-      padding: 2px 8px 2px 3px;
-      font-size: .8rem
+      padding: 3px 9px 3px 4px;
+      font-size: .74rem;
+      font-family: ui-monospace, SFMono-Regular, monospace;
     }
 
     .chip i {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
-      border: 1px solid var(--bd);
-      display: block
+      border: 1.5px solid rgba(255, 255, 255, .35);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, .25);
+      display: block;
+    }
+
+    .chip .x {
+      color: var(--mut);
+      font-size: .85rem;
+      line-height: 1;
+    }
+
+    .chip:hover .x {
+      color: var(--red);
+    }
+
+    /* Presets */
+    .presets {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      justify-content: flex-start;
+      padding: 6px 8px;
+      font-size: .76rem;
+    }
+
+    .preset-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .25);
+      flex: none;
     }
 
     .hint {
-      font-size: .8rem;
+      font-size: .75rem;
       color: var(--mut);
-      margin: 0
+      margin: 0;
+      line-height: 1.45;
     }
 
-    .chk {
+    .row {
       display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .row>* {
+      flex: 1;
+    }
+
+    details.adv {
+      border: 1px solid var(--bd);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--bg-soft);
+    }
+
+    details.adv summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--fg);
+      user-select: none;
+    }
+
+    details.adv summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.adv .chev {
+      transition: transform .16s ease;
+      color: var(--mut);
+    }
+
+    details.adv[open] .chev {
+      transform: rotate(180deg);
+    }
+
+    .adv-body {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--bd);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 80;
+      display: flex;
+      align-items: center;
       gap: 8px;
-      align-items: center
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: var(--card);
+      color: var(--fg);
+      border: 1px solid var(--bd-strong);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .4);
+      font-size: .82rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Shortcut Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(0, 0, 0, .6);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .modal-bg[hidden] {
+      display: none;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border: 1px solid var(--bd-strong);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .5);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sc-list {
+      display: grid;
+      gap: 7px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sc-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      font-size: .8rem;
+    }
+
+    .sc-list li span:first-child {
+      color: var(--mut);
     }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>Skin Shifter</h1>
-    <p class="sub">Gelapkan warna kulit karakter anime langsung di browser, tanpa ML dan tanpa server. Pencocokan warna
-      HSV ditambah mask manual.</p>
-    <div class="grid">
-      <div class="stage" id="stage">
-        <div class="drop" id="drop"><b>Taruh gambar di sini</b> atau pilih file.<br>Lalu klik kulit karakter dengan
-          Pipet.</div>
-        <canvas id="cv"></canvas>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <img class="brand-logo" src="penghitaman_favicon.jpg" alt="Logo Penghitaman Studio">
+        <div class="brand-text">
+          <h1 class="brand-title">Pasukan Penghitaman<span class="badge">100% Lokal</span></h1>
+          <p class="brand-sub">Waifu mu hitam mas</p>
+        </div>
       </div>
-      <div class="panel">
-        <div class="row">
-          <button class="pri" id="pick">Pilih gambar</button>
-          <button id="undo" disabled>Undo</button>
-          <button id="redo" disabled>Redo</button>
-        </div>
-        <div class="row">
-          <button id="dl" disabled>Simpan PNG</button>
-          <button id="rst" disabled>Reset semua</button>
-        </div>
-        <input type="file" id="file" accept="image/*" hidden>
-        <hr>
-        <div>
-          <label>Alat</label>
-          <div class="tools" id="tools">
-            <button data-t="pick" class="on">Pipet kulit</button>
-            <button data-t="erase">Hapus mask</button>
-            <button data-t="brushP"><i class="sw" style="background:#3c78ff"></i>Kuas lindungi</button>
-            <button data-t="brushF"><i class="sw" style="background:#ff3c3c"></i>Kuas paksa</button>
-            <button data-t="fillP"><i class="sw" style="background:#3c78ff"></i>Isi lindungi</button>
-            <button data-t="fillF"><i class="sw" style="background:#ff3c3c"></i>Isi paksa</button>
-          </div>
-          <p class="hint">Lindungi (biru) = area tidak pernah digelapkan, misalnya baju. Paksa (merah) = area selalu
-            digelapkan walau warnanya meleset. Isi = klik satu area warna flat.</p>
-        </div>
-        <label>Ukuran kuas <span id="bv"></span><input type="range" id="b" min="2" max="80" value="14"></label>
-        <label>Toleransi isi <span id="tv"></span><input type="range" id="t" min="4" max="90" value="28"></label>
-        <label class="chk"><input type="checkbox" id="ov" checked> Tampilkan mask</label>
-        <hr>
-        <div>
-          <label>Warna kulit yang diambil</label>
-          <div class="chips" id="chips"></div>
-          <p class="hint">Klik 2-4 titik (terang dan bayangan). Klik chip untuk menghapus.</p>
-        </div>
-        <label>Toleransi hue <span id="hv"></span><input type="range" id="h" min="2" max="60" value="14"></label>
-        <label>Toleransi saturasi <span id="sv"></span><input type="range" id="s" min="5" max="100" value="30"></label>
-        <label>Toleransi kecerahan <span id="vv"></span><input type="range" id="v" min="5" max="100" value="30"></label>
-        <label>Kehalusan tepi <span id="fv"></span><input type="range" id="f" min="0" max="100" value="35"></label>
-        <label>Tingkat gelap <span id="dv"></span><input type="range" id="d" min="0" max="100" value="85"></label>
-        <hr>
-        <label>Zoom <span id="zv"></span><input type="range" id="z" min="100" max="400" value="100" step="25"></label>
-        <div class="row"><button id="cmp" disabled>Tahan: lihat asli</button></div>
-        <p class="hint">Ctrl+Z untuk undo, Ctrl+Shift+Z atau Ctrl+Y untuk redo. Slider tidak masuk riwayat undo. Gambar
-          diproses lokal dan tidak diunggah.</p>
+
+      <div class="top-actions">
+        <button class="pri" id="pick" title="Pilih gambar dari perangkat">
+          <svg class="ic" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Pilih Gambar
+        </button>
+        <button id="copyBtn" disabled title="Salin hasil ke clipboard buat langsung paste ke Discord">
+          <svg class="ic" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          Salin PNG
+        </button>
+        <button id="dl" disabled title="Download gambar hasil format PNG">
+          <svg class="ic" viewBox="0 0 24 24">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Simpan PNG
+        </button>
+        <button class="icon-btn" id="helpBtn" title="Daftar Shortcut Keyboard">
+          <svg class="ic" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeBtn" title="Ganti Tema Gelap / Terang">
+          <svg class="ic" id="themeIcon" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+        </button>
       </div>
     </div>
+  </header>
+
+  <input type="file" id="file" accept="image/*" hidden>
+
+  <main>
+    <div class="workspace">
+      <!-- Left: Canvas Studio Stage -->
+      <section class="stage-col">
+        <div class="stage-hud">
+          <div class="hud-group">
+            <button class="sm" id="undo" disabled title="Undo (Ctrl+Z)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M3 7v6h6" />
+                <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+              </svg>
+              Undo
+            </button>
+            <button class="sm" id="redo" disabled title="Redo (Ctrl+Y / Ctrl+Shift+Z)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M21 7v6h-6" />
+                <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+              </svg>
+              Redo
+            </button>
+            <div class="hud-sep"></div>
+            <button class="sm" id="cmp" disabled title="Tahan buat intip gambar asli (tombol \)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              Tahan: Asli
+            </button>
+            <button class="sm on" id="ovBtn" title="Tampilkan / sembunyikan warna overlay mask (M)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+              Mask: On
+            </button>
+          </div>
+
+          <div class="hud-group">
+            <span class="dim-tag" id="dimTag" hidden>0 × 0</span>
+            <div class="zoom-pill">
+              <button id="zOut" disabled title="Zoom Out (-)">
+                <svg class="ic ic-sm" viewBox="0 0 24 24">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <span class="zoom-val" id="zv" title="Klik buat reset ke Pas Layar">100%</span>
+              <button id="zIn" disabled title="Zoom In (+)">
+                <svg class="ic ic-sm" viewBox="0 0 24 24">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+            </div>
+            <input type="range" id="z" min="100" max="400" value="100" step="25" hidden>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="drop" id="drop">
+            <div class="drop-ic">
+              <svg class="ic ic-lg" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </div>
+            <h2>Drop gambar ke sini, atau klik buat upload</h2>
+            <p>Bisa juga langsung <b>Ctrl+V</b> buat paste screenshot dari Discord atau browser.</p>
+            <div class="drop-steps">
+              <span>1. Upload / Paste</span>
+              <span>2. Totol Kulit</span>
+              <span>3. Rapihin Mask &amp; Simpan</span>
+            </div>
+          </div>
+
+          <div class="canvas-box" id="canvasBox">
+            <canvas id="cv"></canvas>
+            <canvas id="ovCv"></canvas>
+          </div>
+        </div>
+
+        <!-- Floating Pen Tool Action Bar -->
+        <div class="pen-bar" id="penBar" hidden>
+          <span class="pen-count">
+            <i class="sw sw-blue" id="penDot"></i>
+            <span id="penCountText">0 titik</span>
+          </span>
+          <button class="sm pri" id="penApply" disabled title="Tutup path dan terapkan ke mask (Enter)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Terapkan
+          </button>
+          <button class="sm" id="penApplyErase" disabled title="Hapus mask di dalam area path ini">
+            <svg class="ic ic-sm" viewBox="0 0 24 24">
+              <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20" />
+            </svg>
+            Hapus Area
+          </button>
+          <button class="sm" id="penUndoPt" disabled title="Hapus titik terakhir (Backspace)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24">
+              <path d="M3 7v6h6" />
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+            </svg>
+            Undo Titik
+          </button>
+          <button class="sm danger" id="penCancel" title="Batalkan path (Esc)">
+            <svg class="ic ic-sm" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+            Batal
+          </button>
+        </div>
+
+        <div class="stage-foot">
+          <div class="stage-foot-tip" id="toolTip">
+            <svg class="ic ic-sm" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="16" x2="12" y2="12" />
+              <line x1="12" y1="8" x2="12.01" y2="8" />
+            </svg>
+            <span id="toolTipText">Pipet Kulit: Klik 2–4 titik di area kulit (bagian terang &amp; bayangan).</span>
+          </div>
+          <div>
+            Tahan <kbd>Space</kbd> buat geser · <kbd>[</kbd> <kbd>]</kbd> ukuran kuas
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Inspector Panel -->
+      <aside class="panel">
+        <!-- Tools -->
+        <div class="sec">
+          <div class="sec-head">
+            <span class="sec-title">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+              Alat Editing
+            </span>
+          </div>
+
+          <div class="tools" id="tools">
+            <button class="tool-btn on" data-t="pick" title="Ambil warna kulit (I)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M2 22l1-1h3l9-9" />
+                <path d="M3 21v-3l9-9" />
+                <path
+                  d="M15 6l3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4z" />
+              </svg>
+              Pipet Kulit <span class="k">I</span>
+            </button>
+            <button class="tool-btn" data-t="erase" title="Hapus coretan mask (E)">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20" />
+                <path d="M6 11l7 7" />
+              </svg>
+              Hapus Mask <span class="k">E</span>
+            </button>
+
+            <button class="tool-btn" data-t="brushP" title="Kuas lindungi — area tidak ikut digelapkan (B)">
+              <i class="sw sw-blue"></i>
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path
+                  d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z" />
+                <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
+              </svg>
+              Kuas Lindungi <span class="k">B</span>
+            </button>
+            <button class="tool-btn" data-t="brushF" title="Kuas paksa — area wajib digelapkan (F)">
+              <i class="sw sw-red"></i>
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path
+                  d="M18.37 2.63L14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3z" />
+                <path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7" />
+              </svg>
+              Kuas Paksa <span class="k">F</span>
+            </button>
+
+            <button class="tool-btn" data-t="fillP" title="Isi area warna flat buat dilindungi (G)">
+              <i class="sw sw-blue"></i>
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z" />
+                <path d="M5 2l5 5" />
+                <path d="M2 13h15" />
+                <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z" />
+              </svg>
+              Isi Lindungi <span class="k">G</span>
+            </button>
+            <button class="tool-btn" data-t="fillF" title="Isi area warna flat buat dipaksa gelap">
+              <i class="sw sw-red"></i>
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M19 11l-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11z" />
+                <path d="M5 2l5 5" />
+                <path d="M2 13h15" />
+                <path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4z" />
+              </svg>
+              Isi Paksa
+            </button>
+
+            <button class="tool-btn" data-t="penP" title="Pen Tool lindungi — seleksi presisi garis/kurva (P)">
+              <i class="sw sw-blue"></i>
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+              Pen Lindungi <span class="k">P</span>
+            </button>
+            <button class="tool-btn" data-t="penF" title="Pen Tool paksa — seleksi presisi garis/kurva buat digelapkan">
+              <i class="sw sw-red"></i>
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+                <path d="M2 2l7.586 7.586" />
+                <circle cx="11" cy="11" r="2" />
+              </svg>
+              Pen Paksa
+            </button>
+          </div>
+
+          <p class="hint">
+            <b style="color:var(--blue)">Biru (Lindungi)</b> = anti gelap (misal baju/mata).
+            <b style="color:var(--red)">Merah (Paksa)</b> = wajib gelap walau warnanya beda.
+          </p>
+
+          <div class="ctrl">
+            <div class="ctrl-top"><label for="b">Ukuran Kuas</label><span id="bv"></span></div>
+            <input type="range" id="b" min="2" max="120" value="18">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-top"><label for="t">Toleransi Isi (Bucket)</label><span id="tv"></span></div>
+            <input type="range" id="t" min="4" max="90" value="28">
+          </div>
+
+          <div class="row">
+            <button class="sm" id="clrMask" disabled title="Hapus semua mask manual, warna kulit tetap disimpan">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.8 2.4c.8-.8 2-.8 2.8 0L21 6.8c.8.8.8 2 0 2.8L11 20" />
+              </svg>
+              Hapus Semua Mask
+            </button>
+            <button class="sm danger" id="rst" disabled title="Reset warna sampel dan semua mask">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <polyline points="1 4 1 10 7 10" />
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+              </svg>
+              Reset Total
+            </button>
+          </div>
+        </div>
+
+        <hr>
+
+        <!-- Skin Samples -->
+        <div class="sec">
+          <div class="sec-head">
+            <span class="sec-title">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                <path
+                  d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" />
+              </svg>
+              Sampel Warna Kulit
+            </span>
+            <span class="hint" id="sampleCount">0/6</span>
+          </div>
+          <div class="chips" id="chips"></div>
+          <p class="hint">Totol 2–4 titik (kulit terang &amp; area bayangan). Klik chip buat hapus.</p>
+        </div>
+
+        <hr>
+
+        <!-- Tone & Presets -->
+        <div class="sec">
+          <div class="sec-head">
+            <span class="sec-title">
+              <svg class="ic ic-sm" viewBox="0 0 24 24">
+                <line x1="4" y1="21" x2="4" y2="14" />
+                <line x1="4" y1="10" x2="4" y2="3" />
+                <line x1="12" y1="21" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12" y2="3" />
+                <line x1="20" y1="21" x2="20" y2="16" />
+                <line x1="20" y1="12" x2="20" y2="3" />
+                <line x1="1" y1="14" x2="7" y2="14" />
+                <line x1="9" y1="8" x2="15" y2="8" />
+                <line x1="17" y1="16" x2="23" y2="16" />
+              </svg>
+              Intensitas &amp; Preset
+            </span>
+          </div>
+
+          <div class="presets" id="presets">
+            <button class="preset-btn" data-d="45" data-ds="8">
+              <span class="preset-dot" style="background:#a66c49"></span> Sawo Matang
+            </button>
+            <button class="preset-btn" data-d="68" data-ds="20">
+              <span class="preset-dot" style="background:#6d442d"></span> Coklat Eksotis
+            </button>
+            <button class="preset-btn on" data-d="85" data-ds="35">
+              <span class="preset-dot" style="background:#382b24"></span> Gelap Pekat
+            </button>
+            <button class="preset-btn" data-d="95" data-ds="55">
+              <span class="preset-dot" style="background:#181514"></span> Mode Bayangan
+            </button>
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-top"><label for="d">Tingkat Gelap</label><span id="dv"></span></div>
+            <input type="range" id="d" min="0" max="100" value="85">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-top"><label for="ds">Redam Saturasi</label><span id="dsv"></span></div>
+            <input type="range" id="ds" min="0" max="80" value="35">
+          </div>
+
+          <div class="ctrl">
+            <div class="ctrl-top"><label for="f">Kehalusan Tepi (Feather)</label><span id="fv"></span></div>
+            <input type="range" id="f" min="0" max="100" value="35">
+          </div>
+
+          <details class="adv">
+            <summary>
+              <span>Toleransi Deteksi Warna (HSV)</span>
+              <svg class="ic ic-sm chev" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </summary>
+            <div class="adv-body">
+              <div class="ctrl">
+                <div class="ctrl-top"><label for="h">Toleransi Hue (Warna)</label><span id="hv"></span></div>
+                <input type="range" id="h" min="2" max="60" value="14">
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-top"><label for="s">Toleransi Saturasi</label><span id="sv"></span></div>
+                <input type="range" id="s" min="5" max="100" value="30">
+              </div>
+              <div class="ctrl">
+                <div class="ctrl-top"><label for="v">Toleransi Kecerahan</label><span id="vv"></span></div>
+                <input type="range" id="v" min="5" max="100" value="30">
+              </div>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
   </main>
+
+  <!-- Visible Brush Cursor & Eyedropper Loupe -->
+  <div class="brush-cursor" id="brushCursor" hidden></div>
+  <div class="color-loupe" id="colorLoupe" hidden><i id="loupeSw"></i><span id="loupeHex">#000000</span></div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Shortcut Help Modal -->
+  <div class="modal-bg" id="shortcutModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>
+          <svg class="ic" viewBox="0 0 24 24">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+          </svg>
+          Shortcut &amp; Tips Cepat
+        </h3>
+        <button class="icon-btn ghost" id="closeHelp" title="Tutup">
+          <svg class="ic" viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <ul class="sc-list">
+        <li><span>Paste gambar dari clipboard</span><span><kbd>Ctrl</kbd> + <kbd>V</kbd></span></li>
+        <li><span>Undo / Redo</span><span><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></span></li>
+        <li><span>Pipet / Hapus Mask / Pen Tool</span><span><kbd>I</kbd> / <kbd>E</kbd> / <kbd>P</kbd></span></li>
+        <li><span>Kuas Lindungi / Kuas Paksa / Isi</span><span><kbd>B</kbd> / <kbd>F</kbd> / <kbd>G</kbd></span></li>
+        <li><span>Kecilkan / Besarkan Kuas</span><span><kbd>[</kbd> / <kbd>]</kbd></span></li>
+        <li><span>Geser Kanvas (Pan)</span><span>Tahan <kbd>Space</kbd> + Drag</span></li>
+        <li><span>Intip Gambar Asli (Before/After)</span><span>Tahan <kbd>\</kbd></span></li>
+        <li><span>Tampilkan / Sembunyikan Mask</span><span><kbd>M</kbd></span></li>
+        <li><span>Pen Tool: Kurva mulus</span><span>Klik &amp; Tahan lalu geser</span></li>
+        <li><span>Pen Tool: Terapkan / Undo titik / Batal</span><span><kbd>Enter</kbd> / <kbd>Bksp</kbd> /
+            <kbd>Esc</kbd></span></li>
+      </ul>
+    </div>
+  </div>
+
   <script>
     (function () {
-      var $ = function (i) { return document.getElementById(i) };
-      var cv = $('cv'), ctx = cv.getContext('2d', { willReadFrequently: true });
-      var src = null, out = null, H = null, S = null, V = null, mask = null, samples = [], raf = 0, showOrig = false, MAX = 1000, tool = 'pick';
+      var $ = function (id) { return document.getElementById(id); };
+
+      var cv = $('cv');
+      var ctx = cv.getContext('2d', { willReadFrequently: true });
+      var ovCv = $('ovCv');
+      var ovCtx = ovCv.getContext('2d');
+      var stage = $('stage');
+      var canvasBox = $('canvasBox');
+      var brushCursor = $('brushCursor');
+      var colorLoupe = $('colorLoupe');
+
+      var src = null, out = null;
+      var H = null, S = null, V = null, mask = null;
+      var samples = [];
+      var raf = 0;
+      var showOrig = false;
+      var showMask = true;
+      var MAX = 1400;
+      var MAX_SAMPLES = 6;
+      var tool = 'pick';
+      var origFilename = 'hasil';
+
       var hist = [], hi = -1;
 
-      function rgb2hsv(r, g, b) {
-        r /= 255; g /= 255; b /= 255; var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
-        if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360 }
-        return [h, mx ? d / mx : 0, mx]
+      /* Pen Tool state */
+      var penPts = [];
+      var penDragging = false;
+      var penHover = null;
+      var lastPenClick = { time: 0, x: -999, y: -999 };
+      var offCv = document.createElement('canvas');
+      var offCtx = offCv.getContext('2d', { willReadFrequently: true });
+
+      /* Pan & Cursor state */
+      var spaceDown = false;
+      var panning = false;
+      var panStart = null;
+      var pointerOnCv = false;
+      var lastClient = { x: 0, y: 0 };
+      var brushPreviewTimer = 0;
+
+      /* Tool tips copywriting */
+      var TOOL_TIPS = {
+        pick: 'Pipet Kulit: Klik 2–4 titik di kulit karakter (terang & bayangan).',
+        erase: 'Hapus Mask: Gosok area yang mau dibersihin dari mask biru/merah.',
+        brushP: 'Kuas Lindungi (Biru): Coret area seperti baju/mata biar nggak ikut gelap.',
+        brushF: 'Kuas Paksa (Merah): Coret area kulit yang kelewat biar wajib ikut gelap.',
+        fillP: 'Isi Lindungi (Biru): Klik 1 area warna flat (misal baju) buat langsung dilindungi.',
+        fillF: 'Isi Paksa (Merah): Klik 1 area warna flat buat langsung dipaksa gelap.',
+        penP: 'Pen Lindungi (Biru): Klik buat garis lurus, klik+geser buat kurva. Klik titik awal / Enter buat terapkan.',
+        penF: 'Pen Paksa (Merah): Klik buat garis lurus, klik+geser buat kurva. Klik titik awal / Enter buat terapkan.'
+      };
+
+      /* Toast helper */
+      var toastTimer = 0;
+      function toast(msg) {
+        var el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
       }
+
+      /* Theme toggle */
+      var savedTheme = localStorage.getItem('penghitaman_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+      function updateThemeIcon() {
+        var isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        $('themeIcon').innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      updateThemeIcon();
+      $('themeBtn').onclick = function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        localStorage.setItem('penghitaman_theme', next);
+        updateThemeIcon();
+      };
+
+      /* Color math */
+      function rgb2hsv(r, g, b) {
+        r /= 255; g /= 255; b /= 255;
+        var mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn, h = 0;
+        if (d) {
+          if (mx === r) h = ((g - b) / d) % 6;
+          else if (mx === g) h = (b - r) / d + 2;
+          else h = (r - g) / d + 4;
+          h *= 60;
+          if (h < 0) h += 360;
+        }
+        return [h, mx ? d / mx : 0, mx];
+      }
+
       function hsv2rgb(h, s, v) {
         var c = v * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = v - c, r, g, b;
-        if (h < 60) { r = c; g = x; b = 0 } else if (h < 120) { r = x; g = c; b = 0 } else if (h < 180) { r = 0; g = c; b = x }
-        else if (h < 240) { r = 0; g = x; b = c } else if (h < 300) { r = x; g = 0; b = c } else { r = c; g = 0; b = x }
-        return [(r + m) * 255, (g + m) * 255, (b + m) * 255]
+        if (h < 60) { r = c; g = x; b = 0; }
+        else if (h < 120) { r = x; g = c; b = 0; }
+        else if (h < 180) { r = 0; g = c; b = x; }
+        else if (h < 240) { r = 0; g = x; b = c; }
+        else if (h < 300) { r = x; g = 0; b = c; }
+        else { r = c; g = 0; b = x; }
+        return [(r + m) * 255, (g + m) * 255, (b + m) * 255];
       }
 
-      /* riwayat */
+      function rgb2hex(r, g, b) {
+        var f = function (n) { return ('0' + Math.max(0, Math.min(255, Math.round(n))).toString(16)).slice(-2); };
+        return '#' + f(r) + f(g) + f(b);
+      }
+
+      /* History (Undo / Redo) */
       function snap() {
         hist = hist.slice(0, hi + 1);
-        hist.push({ s: samples.map(function (a) { return a.slice() }), m: mask.slice() });
+        hist.push({
+          s: samples.map(function (a) { return a.slice(); }),
+          m: mask.slice()
+        });
         if (hist.length > 40) hist.shift();
-        hi = hist.length - 1; btns();
-      }
-      function restore() {
-        var st = hist[hi]; samples = st.s.map(function (a) { return a.slice() }); mask = st.m.slice(); chips(); btns(); draw();
-      }
-      function undo() { if (hi > 0) { hi--; restore() } }
-      function redo() { if (hi < hist.length - 1) { hi++; restore() } }
-      function btns() {
-        $('undo').disabled = !(hi > 0); $('redo').disabled = !(hi < hist.length - 1);
-        $('cmp').disabled = !src;
+        hi = hist.length - 1;
+        updateBtns();
       }
 
+      function restore() {
+        var st = hist[hi];
+        samples = st.s.map(function (a) { return a.slice(); });
+        mask = st.m.slice();
+        renderChips();
+        updateBtns();
+        draw();
+      }
+
+      function undo() { if (hi > 0) { hi--; restore(); } }
+      function redo() { if (hi < hist.length - 1) { hi++; restore(); } }
+
+      function updateBtns() {
+        var hasImg = !!src;
+        $('undo').disabled = !(hi > 0);
+        $('redo').disabled = !(hi < hist.length - 1);
+        $('cmp').disabled = !hasImg;
+        $('dl').disabled = !hasImg;
+        $('copyBtn').disabled = !hasImg;
+        $('rst').disabled = !hasImg;
+        $('clrMask').disabled = !hasImg;
+        $('zIn').disabled = !hasImg || +$('z').value >= 400;
+        $('zOut').disabled = !hasImg || +$('z').value <= 100;
+      }
+
+      /* Image Loading */
       function load(file) {
-        if (!file || file.type.indexOf('image') !== 0) return;
-        var url = URL.createObjectURL(file), img = new Image();
+        if (!file || file.type.indexOf('image') !== 0) {
+          toast('File bukan gambar ya, pilih PNG/JPG/WebP.');
+          return;
+        }
+        origFilename = (file.name ? file.name.replace(/\.[^.]+$/, '') : 'gambar') + '-hitam';
+        var url = URL.createObjectURL(file);
+        var img = new Image();
         img.onload = function () {
           var k = Math.min(1, MAX / Math.max(img.width, img.height));
-          cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+          cv.width = Math.round(img.width * k);
+          cv.height = Math.round(img.height * k);
           ctx.drawImage(img, 0, 0, cv.width, cv.height);
-          src = ctx.getImageData(0, 0, cv.width, cv.height); out = ctx.createImageData(cv.width, cv.height);
-          var N = cv.width * cv.height, d = src.data; H = new Float32Array(N); S = new Float32Array(N); V = new Float32Array(N);
-          for (var i = 0; i < N; i++) { var p = rgb2hsv(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); H[i] = p[0]; S[i] = p[1]; V[i] = p[2] }
-          mask = new Uint8Array(N); samples = []; hist = []; hi = -1; snap();
+          src = ctx.getImageData(0, 0, cv.width, cv.height);
+          out = ctx.createImageData(cv.width, cv.height);
+
+          var N = cv.width * cv.height, d = src.data;
+          H = new Float32Array(N);
+          S = new Float32Array(N);
+          V = new Float32Array(N);
+          for (var i = 0; i < N; i++) {
+            var p = rgb2hsv(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]);
+            H[i] = p[0]; S[i] = p[1]; V[i] = p[2];
+          }
+          mask = new Uint8Array(N);
+          samples = [];
+          penPts = [];
+          hist = [];
+          hi = -1;
+          snap();
           URL.revokeObjectURL(url);
-          $('drop').style.display = 'none'; cv.style.display = 'block';
-          $('dl').disabled = false; $('rst').disabled = false; zoom(); chips(); draw();
+
+          $('drop').style.display = 'none';
+          canvasBox.style.display = 'block';
+          $('dimTag').textContent = cv.width + ' × ' + cv.height;
+          $('dimTag').hidden = false;
+          $('z').value = 100;
+          applyZoom();
+          renderChips();
+          updatePenUI();
+          draw();
+          syncOverlaySize();
+          toast('Gambar siap! Sekarang totol warna kulit pakai Pipet.');
         };
         img.src = url;
       }
 
+      /* High-performance zero-allocation Render */
       function render(clean) {
-        raf = 0; if (!src) return;
-        if (showOrig) { ctx.putImageData(src, 0, 0); return }
-        var hT = +$('h').value, sT = +$('s').value / 100, vT = +$('v').value / 100,
-          dk = +$('d').value / 100, ft = +$('f').value / 100 * 1.5 + 0.01, ov = $('ov').checked && !clean,
-          s = src.data, o = out.data, N = cv.width * cv.height, L = samples.length;
+        raf = 0;
+        if (!src) return;
+        if (showOrig && !clean) {
+          ctx.putImageData(src, 0, 0);
+          return;
+        }
+        var hT = +$('h').value;
+        var sT = +$('s').value / 100;
+        var vT = +$('v').value / 100;
+        var dk = +$('d').value / 100;
+        var ds = +$('ds').value / 100;
+        var ft = +$('f').value / 100 * 1.5 + 0.01;
+        var ov = showMask && !clean;
+        var sData = src.data;
+        var oData = out.data;
+        var N = cv.width * cv.height;
+        var L = samples.length;
+
         for (var pi = 0; pi < N; pi++) {
-          var i = pi * 4, mv = mask[pi], w = 0;
-          if (mv === 2) w = 1;
-          else if (mv !== 1) {
+          var i = pi * 4;
+          var mv = mask[pi];
+          var w = 0;
+
+          if (mv === 2) {
+            w = 1;
+          } else if (mv !== 1 && L > 0) {
+            var hp = H[pi], sp = S[pi], vp = V[pi];
             for (var j = 0; j < L; j++) {
-              var q = samples[j], dh = Math.abs(H[pi] - q[0]); if (dh > 180) dh = 360 - dh;
-              var e = Math.max(dh / hT, Math.abs(S[pi] - q[1]) / sT, Math.abs(V[pi] - q[2]) / vT);
+              var q = samples[j];
+              var dh = Math.abs(hp - q[0]);
+              if (dh > 180) dh = 360 - dh;
+              var e = dh / hT;
+              var es = Math.abs(sp - q[1]) / sT;
+              if (es > e) e = es;
+              var ev = Math.abs(vp - q[2]) / vT;
+              if (ev > e) e = ev;
               var ww = e <= 1 ? 1 : (e >= 1 + ft ? 0 : 1 - (e - 1) / ft);
               if (ww > w) w = ww;
             }
           }
-          var r = s[i], g = s[i + 1], b = s[i + 2];
+
+          var r = sData[i], g = sData[i + 1], b = sData[i + 2];
           if (w > 0) {
-            var k = w * dk, c = hsv2rgb(H[pi], S[pi] * (1 - 0.35 * k), V[pi] * (1 - 0.92 * k)); r = c[0]; g = c[1]; b = c[2];
+            var k = w * dk;
+            var hh = H[pi];
+            var ss = S[pi] * (1 - ds * k);
+            var vv = V[pi] * (1 - 0.92 * k);
+            var c = vv * ss;
+            var x = c * (1 - Math.abs((hh / 60) % 2 - 1));
+            var m = vv - c;
+            var rr, gg, bb;
+            if (hh < 60) { rr = c; gg = x; bb = 0; }
+            else if (hh < 120) { rr = x; gg = c; bb = 0; }
+            else if (hh < 180) { rr = 0; gg = c; bb = x; }
+            else if (hh < 240) { rr = 0; gg = x; bb = c; }
+            else if (hh < 300) { rr = x; gg = 0; bb = c; }
+            else { rr = c; gg = 0; bb = x; }
+            r = (rr + m) * 255;
+            g = (gg + m) * 255;
+            b = (bb + m) * 255;
           }
+
           if (ov && mv) {
-            if (mv === 1) { r = r * .55 + 60 * .45; g = g * .55 + 120 * .45; b = b * .55 + 255 * .45 }
-            else { r = r * .55 + 255 * .45; g = g * .55 + 60 * .45; b = b * .55 + 60 * .45 }
+            if (mv === 1) {
+              r = r * .58 + 59 * .42;
+              g = g * .58 + 130 * .42;
+              b = b * .58 + 246 * .42;
+            } else {
+              r = r * .58 + 239 * .42;
+              g = g * .58 + 68 * .42;
+              b = b * .58 + 68 * .42;
+            }
           }
-          o[i] = r; o[i + 1] = g; o[i + 2] = b; o[i + 3] = s[i + 3];
+
+          oData[i] = r;
+          oData[i + 1] = g;
+          oData[i + 2] = b;
+          oData[i + 3] = sData[i + 3];
         }
         ctx.putImageData(out, 0, 0);
       }
-      function draw() { if (!raf) raf = requestAnimationFrame(function () { render(false) }) }
 
-      function chips() {
-        var c = $('chips'); c.innerHTML = '';
-        if (!samples.length) c.innerHTML = '<span class="hint">Belum ada. Pakai Pipet kulit.</span>';
-        samples.forEach(function (p, i) {
-          var rgb = hsv2rgb(p[0], p[1], p[2]).map(Math.round), b = document.createElement('button');
-          b.className = 'chip'; b.title = 'Hapus titik ini';
-          b.innerHTML = '<i style="background:rgb(' + rgb.join(',') + ')"></i>hapus';
-          b.onclick = function () { samples.splice(i, 1); snap(); chips(); draw() };
-          c.appendChild(b);
+      function draw() {
+        if (!raf) raf = requestAnimationFrame(function () { render(false); });
+      }
+
+      /* Sample Chips */
+      function renderChips() {
+        var c = $('chips');
+        c.innerHTML = '';
+        $('sampleCount').textContent = samples.length + '/' + MAX_SAMPLES;
+        if (!samples.length) {
+          c.innerHTML = '<span class="hint">Belum ada sampel. Pakai <b>Pipet Kulit</b> dulu.</span>';
+          return;
+        }
+        samples.forEach(function (p, idx) {
+          var rgb = hsv2rgb(p[0], p[1], p[2]);
+          var hex = rgb2hex(rgb[0], rgb[1], rgb[2]).toUpperCase();
+          var btn = document.createElement('button');
+          btn.className = 'chip';
+          btn.title = 'Klik buat hapus sampel ' + hex;
+          btn.innerHTML = '<i style="background:' + hex + '"></i><span>' + hex + '</span><span class="x">&times;</span>';
+          btn.onclick = function () {
+            samples.splice(idx, 1);
+            snap();
+            renderChips();
+            draw();
+          };
+          c.appendChild(btn);
         });
       }
 
-      /* alat */
-      function pt(e) { var rc = cv.getBoundingClientRect(); return [(e.clientX - rc.left) * cv.width / rc.width, (e.clientY - rc.top) * cv.height / rc.height] }
+      /* Coordinate Helpers */
+      function getScale() {
+        var rc = cv.getBoundingClientRect();
+        return rc.width ? rc.width / cv.width : 1;
+      }
+
+      function pt(e) {
+        var rc = cv.getBoundingClientRect();
+        return [
+          (e.clientX - rc.left) * cv.width / rc.width,
+          (e.clientY - rc.top) * cv.height / rc.height
+        ];
+      }
+
+      function isBrushTool(t) {
+        return t === 'brushP' || t === 'brushF' || t === 'erase';
+      }
+
+      function isPenTool(t) {
+        return t === 'penP' || t === 'penF';
+      }
+
+      /* Visible Brush Cursor & Eyedropper Loupe */
+      function updateCursorVisuals(clientX, clientY, isTouch) {
+        if (!src || isTouch || spaceDown || panning) {
+          brushCursor.hidden = true;
+          colorLoupe.hidden = true;
+          cv.classList.remove('hide-cursor');
+          return;
+        }
+
+        if (isBrushTool(tool) && pointerOnCv) {
+          var scale = getScale();
+          var pxSize = Math.max(4, +$('b').value * scale);
+          brushCursor.style.width = pxSize + 'px';
+          brushCursor.style.height = pxSize + 'px';
+          brushCursor.style.left = clientX + 'px';
+          brushCursor.style.top = clientY + 'px';
+          brushCursor.className = 'brush-cursor ' + (
+            tool === 'brushP' ? 'mode-protect' :
+              tool === 'brushF' ? 'mode-force' : 'mode-erase'
+          );
+          brushCursor.hidden = false;
+          colorLoupe.hidden = true;
+          cv.classList.add('hide-cursor');
+        } else if (tool === 'pick' && pointerOnCv) {
+          brushCursor.hidden = true;
+          cv.classList.remove('hide-cursor');
+          var rc = cv.getBoundingClientRect();
+          var ix = Math.round((clientX - rc.left) * cv.width / rc.width);
+          var iy = Math.round((clientY - rc.top) * cv.height / rc.height);
+          var avg = sampleAvgRgb(ix, iy);
+          if (avg) {
+            var hex = rgb2hex(avg[0], avg[1], avg[2]).toUpperCase();
+            $('loupeSw').style.background = hex;
+            $('loupeHex').textContent = hex;
+            colorLoupe.style.left = clientX + 'px';
+            colorLoupe.style.top = clientY + 'px';
+            colorLoupe.hidden = false;
+          }
+        } else {
+          brushCursor.hidden = true;
+          colorLoupe.hidden = true;
+          cv.classList.remove('hide-cursor');
+        }
+      }
+
+      function showCenterBrushPreview() {
+        if (!src || !isBrushTool(tool)) return;
+        var rc = stage.getBoundingClientRect();
+        var cx = rc.left + rc.width / 2;
+        var cy = rc.top + rc.height / 2;
+        var pxSize = Math.max(4, +$('b').value * getScale());
+        brushCursor.style.width = pxSize + 'px';
+        brushCursor.style.height = pxSize + 'px';
+        brushCursor.style.left = cx + 'px';
+        brushCursor.style.top = cy + 'px';
+        brushCursor.className = 'brush-cursor ' + (
+          tool === 'brushP' ? 'mode-protect' :
+            tool === 'brushF' ? 'mode-force' : 'mode-erase'
+        );
+        brushCursor.hidden = false;
+        clearTimeout(brushPreviewTimer);
+        brushPreviewTimer = setTimeout(function () {
+          if (!pointerOnCv) brushCursor.hidden = true;
+        }, 650);
+      }
+
+      function sampleAvgRgb(x, y) {
+        if (!src) return null;
+        var W = cv.width, Hh = cv.height, R = 0, G = 0, B = 0, N = 0;
+        for (var dy = -2; dy <= 2; dy++) {
+          for (var dx = -2; dx <= 2; dx++) {
+            var xx = x + dx, yy = y + dy;
+            if (xx < 0 || yy < 0 || xx >= W || yy >= Hh) continue;
+            var k = (yy * W + xx) * 4;
+            R += src.data[k]; G += src.data[k + 1]; B += src.data[k + 2];
+            N++;
+          }
+        }
+        return N ? [R / N, G / N, B / N] : null;
+      }
+
+      /* Brush & Bucket Fill */
       function stamp(a, b, val) {
-        var W = cv.width, Hh = cv.height, r = +$('b').value / 2, dist = Math.hypot(b[0] - a[0], b[1] - a[1]),
-          steps = Math.max(1, Math.ceil(dist / Math.max(1, r / 2)));
+        var W = cv.width, Hh = cv.height;
+        var r = +$('b').value / 2;
+        var dist = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        var steps = Math.max(1, Math.ceil(dist / Math.max(1, r / 2)));
         for (var t = 0; t <= steps; t++) {
-          var cx = a[0] + (b[0] - a[0]) * t / steps, cy = a[1] + (b[1] - a[1]) * t / steps;
-          var y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(Hh - 1, Math.ceil(cy + r)),
-            x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W - 1, Math.ceil(cx + r));
-          for (var y = y0; y <= y1; y++)for (var x = x0; x <= x1; x++) {
-            if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r) mask[y * W + x] = val;
+          var cx = a[0] + (b[0] - a[0]) * t / steps;
+          var cy = a[1] + (b[1] - a[1]) * t / steps;
+          var y0 = Math.max(0, Math.floor(cy - r)), y1 = Math.min(Hh - 1, Math.ceil(cy + r));
+          var x0 = Math.max(0, Math.floor(cx - r)), x1 = Math.min(W - 1, Math.ceil(cx + r));
+          for (var y = y0; y <= y1; y++) {
+            for (var x = x0; x <= x1; x++) {
+              if ((x - cx) * (x - cx) + (y - cy) * (y - cy) <= r * r) {
+                mask[y * W + x] = val;
+              }
+            }
           }
         }
       }
+
       function fill(p, val) {
-        var W = cv.width, Hh = cv.height, x0 = Math.floor(p[0]), y0 = Math.floor(p[1]);
+        var W = cv.width, Hh = cv.height;
+        var x0 = Math.floor(p[0]), y0 = Math.floor(p[1]);
         if (x0 < 0 || y0 < 0 || x0 >= W || y0 >= Hh) return;
-        var d = src.data, i0 = (y0 * W + x0) * 4, r0 = d[i0], g0 = d[i0 + 1], b0 = d[i0 + 2], T = +$('t').value, T2 = T * T,
-          seen = new Uint8Array(W * Hh), hit = new Uint8Array(W * Hh), stack = new Int32Array(W * Hh), sp = 0;
-        stack[sp++] = y0 * W + x0; seen[y0 * W + x0] = 1;
+        var d = src.data, i0 = (y0 * W + x0) * 4;
+        var r0 = d[i0], g0 = d[i0 + 1], b0 = d[i0 + 2];
+        var T = +$('t').value, T2 = T * T;
+        var seen = new Uint8Array(W * Hh), hit = new Uint8Array(W * Hh), stack = new Int32Array(W * Hh), sp = 0;
+        stack[sp++] = y0 * W + x0;
+        seen[y0 * W + x0] = 1;
         while (sp) {
-          var pos = stack[--sp], x = pos % W, y = (pos - x) / W, k = pos * 4, dr = d[k] - r0, dg = d[k + 1] - g0, db = d[k + 2] - b0;
+          var pos = stack[--sp];
+          var x = pos % W, y = (pos - x) / W;
+          var k = pos * 4;
+          var dr = d[k] - r0, dg = d[k + 1] - g0, db = d[k + 2] - b0;
           if (dr * dr + dg * dg + db * db > T2) continue;
           hit[pos] = 1;
-          if (x > 0 && !seen[pos - 1]) { seen[pos - 1] = 1; stack[sp++] = pos - 1 }
-          if (x < W - 1 && !seen[pos + 1]) { seen[pos + 1] = 1; stack[sp++] = pos + 1 }
-          if (y > 0 && !seen[pos - W]) { seen[pos - W] = 1; stack[sp++] = pos - W }
-          if (y < Hh - 1 && !seen[pos + W]) { seen[pos + W] = 1; stack[sp++] = pos + W }
+          if (x > 0 && !seen[pos - 1]) { seen[pos - 1] = 1; stack[sp++] = pos - 1; }
+          if (x < W - 1 && !seen[pos + 1]) { seen[pos + 1] = 1; stack[sp++] = pos + 1; }
+          if (y > 0 && !seen[pos - W]) { seen[pos - W] = 1; stack[sp++] = pos - W; }
+          if (y < Hh - 1 && !seen[pos + W]) { seen[pos + W] = 1; stack[sp++] = pos + W; }
         }
         for (var i = 0; i < W * Hh; i++) {
           if (!hit[i]) continue;
           mask[i] = val;
-          if (val === 1) { /* lebarkan 1 px supaya tepi anti-alias ikut terlindungi */
+          if (val === 1) {
             var xx = i % W;
-            if (xx > 0) mask[i - 1] = val; if (xx < W - 1) mask[i + 1] = val;
-            if (i >= W) mask[i - W] = val; if (i < W * (Hh - 1)) mask[i + W] = val;
+            if (xx > 0) mask[i - 1] = val;
+            if (xx < W - 1) mask[i + 1] = val;
+            if (i >= W) mask[i - W] = val;
+            if (i < W * (Hh - 1)) mask[i + W] = val;
           }
         }
       }
 
-      var drawing = false, last = null, val = 0;
-      cv.addEventListener('pointerdown', function (e) {
-        if (!src) return; var p = pt(e);
-        if (tool === 'pick') {
-          if (samples.length >= 4) return;
-          var W = cv.width, x = Math.round(p[0]), y = Math.round(p[1]), R = 0, G = 0, B = 0, N = 0;
-          for (var dy = -2; dy <= 2; dy++)for (var dx = -2; dx <= 2; dx++) {
-            var xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= cv.height) continue;
-            var k = (yy * W + xx) * 4; R += src.data[k]; G += src.data[k + 1]; B += src.data[k + 2]; N++;
+      /* Pen Tool Overlay & Rasterization */
+      function syncOverlaySize() {
+        if (!src) return;
+        var rc = cv.getBoundingClientRect();
+        var dpr = window.devicePixelRatio || 1;
+        var w = Math.max(1, Math.round(rc.width * dpr));
+        var h = Math.max(1, Math.round(rc.height * dpr));
+        if (ovCv.width !== w || ovCv.height !== h) {
+          ovCv.width = w;
+          ovCv.height = h;
+        }
+        drawOverlay();
+      }
+
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(function () { syncOverlaySize(); }).observe(cv);
+      }
+      window.addEventListener('resize', syncOverlaySize);
+
+      function isHoverClose() {
+        if (penPts.length < 3 || !penHover) return false;
+        var scale = getScale();
+        var distPx = Math.hypot(penHover[0] - penPts[0].x, penHover[1] - penPts[0].y) * scale;
+        return distPx <= 13;
+      }
+
+      function updatePenUI() {
+        var bar = $('penBar');
+        var active = src && isPenTool(tool) && penPts.length > 0;
+        bar.hidden = !active;
+        if (!active) return;
+
+        var isProtect = tool === 'penP';
+        $('penDot').className = 'sw ' + (isProtect ? 'sw-blue' : 'sw-red');
+        $('penCountText').textContent = penPts.length + ' titik' + (penPts.length < 3 ? ' (min. 3)' : '');
+        $('penApply').disabled = penPts.length < 3;
+        $('penApplyErase').disabled = penPts.length < 3;
+        $('penUndoPt').disabled = penPts.length === 0;
+      }
+
+      function drawOverlay() {
+        var W = ovCv.width, Hh = ovCv.height;
+        ovCtx.clearRect(0, 0, W, Hh);
+        if (!src || !isPenTool(tool) || penPts.length === 0) return;
+
+        var dpr = window.devicePixelRatio || 1;
+        var sx = W / cv.width;
+        var sy = Hh / cv.height;
+        var isProtect = tool === 'penP';
+        var col = isProtect ? '#60a5fa' : '#f87171';
+        var fillCol = isProtect ? 'rgba(59, 130, 246, 0.24)' : 'rgba(239, 68, 68, 0.24)';
+        var hoverClose = isHoverClose();
+
+        ovCtx.save();
+
+        /* Translucent preview fill when >= 3 points */
+        if (penPts.length >= 3) {
+          ovCtx.beginPath();
+          ovCtx.moveTo(penPts[0].x * sx, penPts[0].y * sy);
+          for (var i = 1; i < penPts.length; i++) {
+            var a = penPts[i - 1], b = penPts[i];
+            ovCtx.bezierCurveTo(a.outX * sx, a.outY * sy, b.inX * sx, b.inY * sy, b.x * sx, b.y * sy);
           }
-          if (!N) return;
-          samples.push(rgb2hsv(R / N, G / N, B / N)); snap(); chips(); draw();
+          var lastP = penPts[penPts.length - 1], firstP = penPts[0];
+          ovCtx.bezierCurveTo(lastP.outX * sx, lastP.outY * sy, firstP.inX * sx, firstP.inY * sy, firstP.x * sx, firstP.y * sy);
+          ovCtx.closePath();
+          ovCtx.fillStyle = fillCol;
+          ovCtx.fill();
+        }
+
+        /* Committed path stroke */
+        if (penPts.length >= 2) {
+          ovCtx.beginPath();
+          ovCtx.moveTo(penPts[0].x * sx, penPts[0].y * sy);
+          for (var j = 1; j < penPts.length; j++) {
+            var p0 = penPts[j - 1], p1 = penPts[j];
+            ovCtx.bezierCurveTo(p0.outX * sx, p0.outY * sy, p1.inX * sx, p1.inY * sy, p1.x * sx, p1.y * sy);
+          }
+          ovCtx.lineWidth = 3.2 * dpr;
+          ovCtx.strokeStyle = 'rgba(0,0,0,0.65)';
+          ovCtx.stroke();
+          ovCtx.lineWidth = 1.8 * dpr;
+          ovCtx.strokeStyle = col;
+          ovCtx.stroke();
+        }
+
+        /* Rubber-band preview line to cursor */
+        if (penHover && !penDragging) {
+          var lp = penPts[penPts.length - 1];
+          var tx = hoverClose ? penPts[0].x : penHover[0];
+          var ty = hoverClose ? penPts[0].y : penHover[1];
+          ovCtx.beginPath();
+          ovCtx.setLineDash([5 * dpr, 4 * dpr]);
+          ovCtx.moveTo(lp.x * sx, lp.y * sy);
+          if (hoverClose) {
+            ovCtx.bezierCurveTo(lp.outX * sx, lp.outY * sy, penPts[0].inX * sx, penPts[0].inY * sy, tx * sx, ty * sy);
+          } else {
+            ovCtx.bezierCurveTo(lp.outX * sx, lp.outY * sy, tx * sx, ty * sy, tx * sx, ty * sy);
+          }
+          ovCtx.lineWidth = 1.6 * dpr;
+          ovCtx.strokeStyle = '#ffffff';
+          ovCtx.stroke();
+          ovCtx.setLineDash([]);
+        }
+
+        /* Bézier control handles for points that have handles */
+        for (var k = 0; k < penPts.length; k++) {
+          var ptItem = penPts[k];
+          var hasOut = Math.hypot(ptItem.outX - ptItem.x, ptItem.outY - ptItem.y) > 0.5;
+          var hasIn = Math.hypot(ptItem.inX - ptItem.x, ptItem.inY - ptItem.y) > 0.5;
+          if (hasOut || hasIn) {
+            ovCtx.beginPath();
+            ovCtx.moveTo(ptItem.inX * sx, ptItem.inY * sy);
+            ovCtx.lineTo(ptItem.outX * sx, ptItem.outY * sy);
+            ovCtx.lineWidth = 1.2 * dpr;
+            ovCtx.strokeStyle = 'rgba(255,255,255,0.85)';
+            ovCtx.stroke();
+
+            [[ptItem.inX, ptItem.inY], [ptItem.outX, ptItem.outY]].forEach(function (hp) {
+              ovCtx.beginPath();
+              ovCtx.arc(hp[0] * sx, hp[1] * sy, 3.2 * dpr, 0, Math.PI * 2);
+              ovCtx.fillStyle = '#ffffff';
+              ovCtx.fill();
+              ovCtx.lineWidth = 1.2 * dpr;
+              ovCtx.strokeStyle = '#111';
+              ovCtx.stroke();
+            });
+          }
+        }
+
+        /* Anchor points */
+        for (var m = 0; m < penPts.length; m++) {
+          var ap = penPts[m];
+          var isFirst = m === 0;
+          var isLast = m === penPts.length - 1;
+          var rad = (isFirst && hoverClose ? 7 : isFirst || isLast ? 4.8 : 3.8) * dpr;
+
+          if (isFirst && hoverClose) {
+            ovCtx.beginPath();
+            ovCtx.arc(ap.x * sx, ap.y * sy, 10.5 * dpr, 0, Math.PI * 2);
+            ovCtx.fillStyle = 'rgba(255,255,255,0.28)';
+            ovCtx.fill();
+          }
+
+          ovCtx.beginPath();
+          ovCtx.arc(ap.x * sx, ap.y * sy, rad, 0, Math.PI * 2);
+          ovCtx.fillStyle = isFirst ? '#ffffff' : col;
+          ovCtx.fill();
+          ovCtx.lineWidth = 1.8 * dpr;
+          ovCtx.strokeStyle = isFirst ? col : '#111827';
+          ovCtx.stroke();
+        }
+
+        ovCtx.restore();
+      }
+
+      function applyPen(overrideVal) {
+        if (!src || penPts.length < 3) return;
+        var W = cv.width, Hh = cv.height;
+        offCv.width = W;
+        offCv.height = Hh;
+        offCtx.clearRect(0, 0, W, Hh);
+
+        offCtx.beginPath();
+        offCtx.moveTo(penPts[0].x, penPts[0].y);
+        for (var i = 1; i < penPts.length; i++) {
+          var a = penPts[i - 1], b = penPts[i];
+          offCtx.bezierCurveTo(a.outX, a.outY, b.inX, b.inY, b.x, b.y);
+        }
+        var lastP = penPts[penPts.length - 1], firstP = penPts[0];
+        offCtx.bezierCurveTo(lastP.outX, lastP.outY, firstP.inX, firstP.inY, firstP.x, firstP.y);
+        offCtx.closePath();
+        offCtx.fillStyle = '#ffffff';
+        offCtx.fill();
+
+        var data = offCtx.getImageData(0, 0, W, Hh).data;
+        var targetVal = typeof overrideVal === 'number' ? overrideVal : (tool === 'penP' ? 1 : 2);
+        var N = W * Hh;
+        for (var pi = 0; pi < N; pi++) {
+          if (data[pi * 4 + 3] >= 128) mask[pi] = targetVal;
+        }
+
+        penPts = [];
+        penDragging = false;
+        updatePenUI();
+        drawOverlay();
+        snap();
+        draw();
+        toast(targetVal === 1 ? 'Mask Lindungi dari Pen diterapkan!' : targetVal === 2 ? 'Mask Paksa dari Pen diterapkan!' : 'Area mask dihapus pakai Pen!');
+      }
+
+      function cancelPen() {
+        penPts = [];
+        penDragging = false;
+        updatePenUI();
+        drawOverlay();
+      }
+
+      function undoPenPoint() {
+        if (penPts.length > 0) {
+          penPts.pop();
+          updatePenUI();
+          drawOverlay();
+        }
+      }
+
+      $('penApply').onclick = function () { applyPen(); };
+      $('penApplyErase').onclick = function () { applyPen(0); };
+      $('penUndoPt').onclick = undoPenPoint;
+      $('penCancel').onclick = cancelPen;
+
+      /* Pointer Interactions on Canvas */
+      var drawing = false, last = null, brushVal = 0;
+
+      cv.addEventListener('pointerenter', function (e) {
+        pointerOnCv = true;
+        lastClient.x = e.clientX;
+        lastClient.y = e.clientY;
+        updateCursorVisuals(e.clientX, e.clientY, e.pointerType === 'touch');
+      });
+
+      cv.addEventListener('pointerleave', function () {
+        pointerOnCv = false;
+        penHover = null;
+        brushCursor.hidden = true;
+        colorLoupe.hidden = true;
+        cv.classList.remove('hide-cursor');
+        drawOverlay();
+      });
+
+      cv.addEventListener('pointerdown', function (e) {
+        if (!src) return;
+
+        /* Space+Drag or Middle-click Panning */
+        if (spaceDown || e.button === 1) {
+          e.preventDefault();
+          panning = true;
+          panStart = { x: e.clientX, y: e.clientY, sl: stage.scrollLeft, st: stage.scrollTop };
+          cv.setPointerCapture(e.pointerId);
+          cv.classList.add('panning-cursor');
+          stage.classList.add('panning');
+          updateCursorVisuals(e.clientX, e.clientY, false);
+          return;
+        }
+
+        if (e.button !== 0) return;
+        var p = pt(e);
+
+        if (tool === 'pick') {
+          if (samples.length >= MAX_SAMPLES) {
+            toast('Maksimal ' + MAX_SAMPLES + ' sampel warna. Hapus salah satu chip dulu ya!');
+            return;
+          }
+          var avg = sampleAvgRgb(Math.round(p[0]), Math.round(p[1]));
+          if (!avg) return;
+          samples.push(rgb2hsv(avg[0], avg[1], avg[2]));
+          snap();
+          renderChips();
+          draw();
         } else if (tool === 'fillP' || tool === 'fillF') {
-          fill(p, tool === 'fillP' ? 1 : 2); snap(); draw();
+          fill(p, tool === 'fillP' ? 1 : 2);
+          snap();
+          draw();
+        } else if (isPenTool(tool)) {
+          penHover = p;
+          /* Click on first point -> close & apply */
+          if (isHoverClose()) {
+            applyPen();
+            return;
+          }
+          /* Double-click detection -> close & apply without duplicate point */
+          var now = Date.now();
+          var clickDist = Math.hypot(p[0] - lastPenClick.x, p[1] - lastPenClick.y) * getScale();
+          if (penPts.length >= 3 && (now - lastPenClick.time) < 320 && clickDist < 10) {
+            applyPen();
+            lastPenClick.time = 0;
+            return;
+          }
+          lastPenClick = { time: now, x: p[0], y: p[1] };
+
+          penPts.push({ x: p[0], y: p[1], inX: p[0], inY: p[1], outX: p[0], outY: p[1] });
+          penDragging = true;
+          cv.setPointerCapture(e.pointerId);
+          updatePenUI();
+          drawOverlay();
         } else {
-          val = tool === 'brushP' ? 1 : tool === 'brushF' ? 2 : 0;
-          drawing = true; last = p; cv.setPointerCapture(e.pointerId); stamp(p, p, val); draw();
+          brushVal = tool === 'brushP' ? 1 : tool === 'brushF' ? 2 : 0;
+          drawing = true;
+          last = p;
+          cv.setPointerCapture(e.pointerId);
+          stamp(p, p, brushVal);
+          draw();
         }
       });
+
       cv.addEventListener('pointermove', function (e) {
-        if (!drawing) return; var p = pt(e); stamp(last, p, val); last = p; draw();
+        lastClient.x = e.clientX;
+        lastClient.y = e.clientY;
+
+        if (panning && panStart) {
+          stage.scrollLeft = panStart.sl - (e.clientX - panStart.x);
+          stage.scrollTop = panStart.st - (e.clientY - panStart.y);
+          return;
+        }
+
+        updateCursorVisuals(e.clientX, e.clientY, e.pointerType === 'touch');
+
+        if (!src) return;
+        var p = pt(e);
+
+        if (isPenTool(tool)) {
+          penHover = p;
+          if (penDragging && penPts.length > 0) {
+            var cur = penPts[penPts.length - 1];
+            var dx = p[0] - cur.x, dy = p[1] - cur.y;
+            if (Math.hypot(dx, dy) * getScale() > 3.5) {
+              cur.outX = cur.x + dx;
+              cur.outY = cur.y + dy;
+              cur.inX = cur.x - dx;
+              cur.inY = cur.y - dy;
+            }
+          }
+          drawOverlay();
+          return;
+        }
+
+        if (drawing) {
+          stamp(last, p, brushVal);
+          last = p;
+          draw();
+        }
       });
-      function endStroke() { if (drawing) { drawing = false; snap() } }
-      cv.addEventListener('pointerup', endStroke);
-      cv.addEventListener('pointercancel', endStroke);
+
+      function endPointer() {
+        if (panning) {
+          panning = false;
+          panStart = null;
+          cv.classList.remove('panning-cursor');
+          stage.classList.remove('panning');
+        }
+        if (penDragging) {
+          penDragging = false;
+          drawOverlay();
+        }
+        if (drawing) {
+          drawing = false;
+          snap();
+        }
+      }
+
+      cv.addEventListener('pointerup', endPointer);
+      cv.addEventListener('pointercancel', endPointer);
+
+      /* Tool Selection */
+      function setTool(nextTool) {
+        var wasPen = isPenTool(tool);
+        var willPen = isPenTool(nextTool);
+        tool = nextTool;
+
+        Array.prototype.forEach.call($('tools').children, function (btn) {
+          var t = btn.getAttribute('data-t');
+          var active = t === tool;
+          btn.classList.toggle('on', active);
+          btn.classList.toggle('on-blue', active && (t === 'brushP' || t === 'fillP' || t === 'penP'));
+          btn.classList.toggle('on-red', active && (t === 'brushF' || t === 'fillF' || t === 'penF'));
+        });
+
+        $('toolTipText').textContent = TOOL_TIPS[tool] || '';
+
+        if (wasPen && !willPen && penPts.length > 0) {
+          cancelPen();
+        } else {
+          updatePenUI();
+          drawOverlay();
+        }
+
+        updateCursorVisuals(lastClient.x, lastClient.y, false);
+      }
 
       $('tools').addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return;
-        tool = b.getAttribute('data-t');
-        Array.prototype.forEach.call($('tools').children, function (x) { x.classList.toggle('on', x === b) });
+        var b = e.target.closest('button');
+        if (!b) return;
+        setTool(b.getAttribute('data-t'));
       });
 
-      function zoom() {
-        var z = +$('z').value; $('zv').textContent = z + '%';
+      /* Zoom Controls */
+      function applyZoom() {
+        var z = +$('z').value;
+        $('zv').textContent = z + '%';
+        updateBtns();
         if (!src) return;
-        if (z === 100) { cv.style.width = ''; cv.style.maxWidth = '100%' }
-        else { var base = Math.min(cv.width, $('stage').clientWidth - 24); cv.style.maxWidth = 'none'; cv.style.width = (base * z / 100) + 'px' }
+        if (z === 100) {
+          cv.style.width = '';
+          cv.style.maxWidth = '100%';
+        } else {
+          var base = Math.min(cv.width, stage.clientWidth - 44);
+          cv.style.maxWidth = 'none';
+          cv.style.width = (base * z / 100) + 'px';
+        }
+        requestAnimationFrame(syncOverlaySize);
+        if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
       }
-      $('z').addEventListener('input', zoom);
 
-      [['h', '±', '°'], ['s', '', '%'], ['v', '', '%'], ['f', '', '%'], ['d', '', '%'], ['b', '', 'px'], ['t', '', '']].forEach(function (a) {
+      $('z').addEventListener('input', applyZoom);
+      $('zIn').onclick = function () { $('z').value = Math.min(400, +$('z').value + 25); applyZoom(); };
+      $('zOut').onclick = function () { $('z').value = Math.max(100, +$('z').value - 25); applyZoom(); };
+      $('zv').onclick = function () { $('z').value = 100; applyZoom(); };
+
+      /* Ctrl + Wheel Zoom on Stage */
+      stage.addEventListener('wheel', function (e) {
+        if (!src || !(e.ctrlKey || e.metaKey)) return;
+        e.preventDefault();
+        var step = e.deltaY < 0 ? 25 : -25;
+        $('z').value = Math.max(100, Math.min(400, +$('z').value + step));
+        applyZoom();
+      }, { passive: false });
+
+      /* Sliders */
+      var sliderMeta = [
+        ['h', '±', '°'],
+        ['s', '', '%'],
+        ['v', '', '%'],
+        ['f', '', '%'],
+        ['d', '', '%'],
+        ['ds', '', '%'],
+        ['b', '', 'px'],
+        ['t', '', '']
+      ];
+      sliderMeta.forEach(function (a) {
         var el = $(a[0]), lab = $(a[0] + 'v');
-        var up = function () { lab.textContent = a[1] + el.value + a[2]; if (a[0] !== 'b' && a[0] !== 't') draw() };
-        el.addEventListener('input', up); up();
+        var update = function () {
+          lab.textContent = a[1] + el.value + a[2];
+          if (a[0] === 'b') {
+            showCenterBrushPreview();
+            if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
+          } else if (a[0] !== 't') {
+            if (a[0] === 'd' || a[0] === 'ds') syncPresetHighlight();
+            draw();
+          }
+        };
+        el.addEventListener('input', update);
+        lab.textContent = a[1] + el.value + a[2];
       });
-      $('ov').addEventListener('change', draw);
 
-      $('pick').onclick = function () { $('file').click() };
-      $('file').onchange = function (e) { load(e.target.files[0]) };
-      var st = $('stage');
-      st.addEventListener('dragover', function (e) { e.preventDefault() });
-      st.addEventListener('drop', function (e) { e.preventDefault(); load(e.dataTransfer.files[0]) });
-      $('undo').onclick = undo; $('redo').onclick = redo;
-      $('rst').onclick = function () { if (!src) return; samples = []; mask = new Uint8Array(mask.length); snap(); chips(); draw() };
-      document.addEventListener('keydown', function (e) {
-        if (!(e.ctrlKey || e.metaKey)) return; var k = e.key.toLowerCase();
-        if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo() }
-        else if (k === 'y') { e.preventDefault(); redo() }
+      /* Presets */
+      function syncPresetHighlight() {
+        var curD = $('d').value, curDs = $('ds').value;
+        Array.prototype.forEach.call($('presets').children, function (btn) {
+          btn.classList.toggle('on', btn.getAttribute('data-d') === curD && btn.getAttribute('data-ds') === curDs);
+        });
+      }
+      $('presets').addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        $('d').value = btn.getAttribute('data-d');
+        $('ds').value = btn.getAttribute('data-ds');
+        $('dv').textContent = $('d').value + '%';
+        $('dsv').textContent = $('ds').value + '%';
+        syncPresetHighlight();
+        draw();
       });
+
+      /* Mask Overlay Toggle */
+      function toggleMaskOverlay() {
+        showMask = !showMask;
+        var btn = $('ovBtn');
+        btn.classList.toggle('on', showMask);
+        btn.innerHTML = '<svg class="ic ic-sm" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg> Mask: ' + (showMask ? 'On' : 'Off');
+        draw();
+      }
+      $('ovBtn').onclick = toggleMaskOverlay;
+
+      /* File Upload, Drag-and-Drop, & Clipboard Paste */
+      $('pick').onclick = function () { $('file').click(); };
+      $('drop').onclick = function () { $('file').click(); };
+      $('file').onchange = function (e) {
+        if (e.target.files && e.target.files[0]) load(e.target.files[0]);
+        e.target.value = '';
+      };
+
+      stage.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        stage.classList.add('dragover');
+      });
+      stage.addEventListener('dragleave', function (e) {
+        if (!stage.contains(e.relatedTarget)) stage.classList.remove('dragover');
+      });
+      stage.addEventListener('drop', function (e) {
+        e.preventDefault();
+        stage.classList.remove('dragover');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+      });
+
+      window.addEventListener('paste', function (e) {
+        var items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf('image') === 0) {
+            var f = items[i].getAsFile();
+            if (f) {
+              load(f);
+              toast('Gambar berhasil di-paste dari clipboard!');
+              break;
+            }
+          }
+        }
+      });
+
+      /* Undo / Redo / Clear Mask / Reset */
+      $('undo').onclick = undo;
+      $('redo').onclick = redo;
+      $('clrMask').onclick = function () {
+        if (!src) return;
+        mask = new Uint8Array(mask.length);
+        cancelPen();
+        snap();
+        draw();
+        toast('Semua mask manual sudah dibersihkan.');
+      };
+      $('rst').onclick = function () {
+        if (!src) return;
+        samples = [];
+        mask = new Uint8Array(mask.length);
+        cancelPen();
+        snap();
+        renderChips();
+        draw();
+        toast('Reset total berhasil. Bisa Ctrl+Z kalau kepencet.');
+      };
+
+      /* Compare Hold */
       var cmp = $('cmp');
-      cmp.addEventListener('pointerdown', function () { showOrig = true; draw() });
-      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { cmp.addEventListener(t, function () { showOrig = false; draw() }) });
+      cmp.addEventListener('pointerdown', function () { showOrig = true; cmp.classList.add('on'); draw(); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) {
+        cmp.addEventListener(ev, function () {
+          if (!showOrig) return;
+          showOrig = false;
+          cmp.classList.remove('on');
+          draw();
+        });
+      });
+
+      /* Export & Copy PNG */
       $('dl').onclick = function () {
-        showOrig = false; render(true);
+        if (!src) return;
+        showOrig = false;
+        render(true);
         cv.toBlob(function (bl) {
-          var a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = 'hasil.png'; a.click(); draw();
+          var a = document.createElement('a');
+          var u = URL.createObjectURL(bl);
+          a.href = u;
+          a.download = origFilename + '.png';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
+          draw();
+          toast('PNG berhasil disimpan!');
         }, 'image/png');
       };
-      chips();
+
+      $('copyBtn').onclick = function () {
+        if (!src) return;
+        showOrig = false;
+        render(true);
+        cv.toBlob(function (bl) {
+          draw();
+          if (navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+            navigator.clipboard.write([new ClipboardItem({ 'image/png': bl })]).then(function () {
+              toast('PNG disalin! Langsung Ctrl+V aja di Discord.');
+            }).catch(function () {
+              toast('Gagal salin ke clipboard di browser ini — pakai Simpan PNG ya.');
+            });
+          } else {
+            toast('Browser belum dukung salin gambar — pakai Simpan PNG ya.');
+          }
+        }, 'image/png');
+      };
+
+      /* Shortcut Help Modal */
+      $('helpBtn').onclick = function () { $('shortcutModal').hidden = false; };
+      $('closeHelp').onclick = function () { $('shortcutModal').hidden = true; };
+      $('shortcutModal').addEventListener('click', function (e) {
+        if (e.target === $('shortcutModal')) $('shortcutModal').hidden = true;
+      });
+
+      /* Keyboard Shortcuts */
+      document.addEventListener('keydown', function (e) {
+        var tag = (e.target && e.target.tagName) || '';
+        var typing = tag === 'INPUT' && e.target.type !== 'range';
+        if (typing) return;
+
+        var k = e.key.toLowerCase();
+
+        if (e.ctrlKey || e.metaKey) {
+          if (k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+          else if (k === 'y') { e.preventDefault(); redo(); }
+          return;
+        }
+
+        if (k === 'escape') {
+          if (!$('shortcutModal').hidden) { $('shortcutModal').hidden = true; return; }
+          if (penPts.length > 0) { cancelPen(); toast('Path Pen dibatalkan.'); }
+          return;
+        }
+
+        if (isPenTool(tool) && penPts.length > 0) {
+          if (k === 'enter') { e.preventDefault(); applyPen(); return; }
+          if (k === 'backspace' || k === 'delete') { e.preventDefault(); undoPenPoint(); return; }
+        }
+
+        if (e.code === 'Space' && !spaceDown) {
+          e.preventDefault();
+          spaceDown = true;
+          cv.classList.add('pan-cursor');
+          stage.classList.add('pan-ready');
+          updateCursorVisuals(lastClient.x, lastClient.y, false);
+          return;
+        }
+
+        if (e.key === '\\' && src && !showOrig) {
+          showOrig = true;
+          cmp.classList.add('on');
+          draw();
+          return;
+        }
+
+        if (k === 'i') setTool('pick');
+        else if (k === 'e') setTool('erase');
+        else if (k === 'b') setTool(tool === 'brushP' ? 'brushF' : 'brushP');
+        else if (k === 'f') setTool('brushF');
+        else if (k === 'g') setTool(tool === 'fillP' ? 'fillF' : 'fillP');
+        else if (k === 'p') setTool(tool === 'penP' ? 'penF' : 'penP');
+        else if (k === 'm') toggleMaskOverlay();
+        else if (e.key === '[') {
+          $('b').value = Math.max(2, +$('b').value - 4);
+          $('bv').textContent = $('b').value + 'px';
+          if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
+          else showCenterBrushPreview();
+        } else if (e.key === ']') {
+          $('b').value = Math.min(120, +$('b').value + 4);
+          $('bv').textContent = $('b').value + 'px';
+          if (pointerOnCv) updateCursorVisuals(lastClient.x, lastClient.y, false);
+          else showCenterBrushPreview();
+        }
+      });
+
+      document.addEventListener('keyup', function (e) {
+        if (e.code === 'Space') {
+          spaceDown = false;
+          cv.classList.remove('pan-cursor');
+          stage.classList.remove('pan-ready');
+          updateCursorVisuals(lastClient.x, lastClient.y, false);
+        }
+        if (e.key === '\\' && showOrig) {
+          showOrig = false;
+          cmp.classList.remove('on');
+          draw();
+        }
+      });
+
+      renderChips();
+      updateBtns();
     })();
   </script>
 </body>
